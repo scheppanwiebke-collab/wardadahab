@@ -43,9 +43,15 @@ p{margin:0}
 .nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95rem}
 .nav a{color:var(--on-sea);text-decoration:none;padding-block:4px;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--gold)}
-.hero{background:var(--sea);color:var(--on-sea);position:relative;overflow:hidden}
+.hero{background:linear-gradient(270deg,rgba(10,42,51,.82) 0%,rgba(10,42,51,.5) 45%,rgba(10,42,51,0) 85%),url(img/dahab-sunset.jpg) center 70%/cover,var(--sea);color:#F4F8F8;position:relative;overflow:hidden}
+.hero .wrap{min-height:min(62vh,460px);display:flex;flex-direction:column;justify-content:center}
+.photo{object-fit:cover;aspect-ratio:16/9}
+.about-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0}
+.about-photos figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.about-photos img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.about-photos figcaption{font-size:.88rem;color:var(--muted)}
 .hero .wrap{padding-block:44px 64px;position:relative}
-.hero::after{content:"";position:absolute;inset-inline-end:-70px;bottom:-150px;width:300px;height:300px;border-radius:50%;background:var(--gold);opacity:.95}
+.hero::after{display:none;content:"";position:absolute;inset-inline-end:-70px;bottom:-150px;width:300px;height:300px;border-radius:50%;background:var(--gold);opacity:.95}
 .hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:700;max-width:14ch;position:relative;z-index:1}
 .hero h1 span{color:var(--gold)}
 .hero p{max-width:34em;margin-top:16px;font-size:1.08rem;position:relative;z-index:1}
@@ -91,6 +97,26 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 .foot .wrap{padding-block:28px 40px;display:flex;flex-direction:column;gap:12px}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 @media (max-width:520px){ body{font-size:16px} .hero::after{width:210px;height:210px;bottom:-120px;inset-inline-end:-60px} main{gap:44px} }
+
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.tool h2{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.tool h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);flex:none}
+.tool label{font-weight:600;font-size:.95rem}
+.tool .row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:#1B1403;font-weight:700}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tool input[type=range]{width:100%;accent-color:var(--gold)}
+.tool .val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold-ink)}
+.answer{background:var(--sea);color:var(--on-sea);border-radius:10px;padding:14px 16px;font-size:1.02rem}
+.answer b{color:var(--gold)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checks label{font-weight:400;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin-top:5px}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 </head>
 <body>
@@ -103,7 +129,7 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <main class="wrap">
 <section id="guides">
 <div class="sec-head"><h2>أدلة الشراء</h2><p>كل دليل بيجاوب سؤال واحد: أختار إزاي؟</p></div>
-<div class="cards"><a class="card" href="air-fryer.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="قلاية هوائية" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<div class="filters" role="group" aria-label="الأقسام"><button type="button" class="chip" data-v="all" aria-pressed="true">الكل</button><button type="button" class="chip" data-v="المطبخ" aria-pressed="false">المطبخ</button><button type="button" class="chip" data-v="إلكترونيات" aria-pressed="false">إلكترونيات</button><button type="button" class="chip" data-v="العناية الشخصية" aria-pressed="false">العناية الشخصية</button><button type="button" class="chip" data-v="رحلات وتخييم" aria-pressed="false">رحلات وتخييم</button><button type="button" class="chip" data-v="البيت" aria-pressed="false">البيت</button><button type="button" class="chip" data-v="نصايح شراء" aria-pressed="false">نصايح شراء</button></div><div class="cards"><a class="card" data-cat="المطبخ" href="air-fryer.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="قلاية هوائية" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <circle cx="262" cy="40" r="22" fill="#D9A22B" opacity=".9"/>
 <rect x="40" y="150" width="240" height="8" rx="4" fill="#164F5E"/>
 <rect x="112" y="34" width="96" height="116" rx="26" fill="#F4F8F8"/>
@@ -112,7 +138,7 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <rect x="120" y="84" width="80" height="54" rx="12" fill="#E9D3A6"/>
 <rect x="196" y="104" width="26" height="10" rx="5" fill="#0A2A33"/>
 <g fill="#D9A22B"><rect x="134" y="98" width="10" height="26" rx="3" transform="rotate(-12 139 111)"/><rect x="150" y="96" width="10" height="28" rx="3"/><rect x="166" y="98" width="10" height="26" rx="3" transform="rotate(10 171 111)"/></g>
-<g stroke="#7FA3AC" stroke-width="3" fill="none" stroke-linecap="round"><path d="M140 26c-6-8 6-10 0-18"/><path d="M160 26c-6-8 6-10 0-18"/><path d="M180 26c-6-8 6-10 0-18"/></g></svg></span><span class="tag">المطبخ</span><h3>إزاي تختار قلاية هوائية مناسبة لبيتك</h3><p>الحجم، القدرة، ديجيتال ولا يدوي، والضمان. اللي تبص عليه قبل ما تدفع.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="power-bank.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="باور بانك بيشحن موبايل" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<g stroke="#7FA3AC" stroke-width="3" fill="none" stroke-linecap="round"><path d="M140 26c-6-8 6-10 0-18"/><path d="M160 26c-6-8 6-10 0-18"/><path d="M180 26c-6-8 6-10 0-18"/></g></svg></span><span class="tag">المطبخ</span><h3>إزاي تختار قلاية هوائية مناسبة لبيتك</h3><p>الحجم، القدرة، ديجيتال ولا يدوي، والضمان. اللي تبص عليه قبل ما تدفع.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="إلكترونيات" href="power-bank.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="باور بانك بيشحن موبايل" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <rect x="40" y="150" width="240" height="8" rx="4" fill="#164F5E"/>
 <rect x="70" y="44" width="92" height="106" rx="16" fill="#0A2A33" stroke="#7FA3AC" stroke-width="2"/>
 <g fill="#D9A22B"><rect x="86" y="128" width="12" height="8" rx="2"/><rect x="102" y="128" width="12" height="8" rx="2"/><rect x="118" y="128" width="12" height="8" rx="2"/></g><rect x="134" y="128" width="12" height="8" rx="2" fill="#164F5E"/>
@@ -120,7 +146,7 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <path d="M162 96c30 0 30 40 60 40" stroke="#F4F8F8" stroke-width="5" fill="none" stroke-linecap="round"/>
 <rect x="206" y="58" width="56" height="96" rx="12" fill="#F4F8F8"/>
 <rect x="212" y="68" width="44" height="74" rx="6" fill="#164F5E"/>
-<rect x="222" y="96" width="24" height="12" rx="2" fill="none" stroke="#F0C766" stroke-width="2"/><rect x="224" y="98" width="14" height="8" fill="#F0C766"/></svg></span><span class="tag">إلكترونيات</span><h3>باور بانك: السعة الحقيقية، سرعة الشحن، وإيه اللي يتاخد في الطيارة</h3><p>ليه الـ 10,000 مش بتشحن موبايلك 3 مرات، وإزاي تختار الوات الصح.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="sunscreen.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="واقي شمس على الشط" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<rect x="222" y="96" width="24" height="12" rx="2" fill="none" stroke="#F0C766" stroke-width="2"/><rect x="224" y="98" width="14" height="8" fill="#F0C766"/></svg></span><span class="tag">إلكترونيات</span><h3>باور بانك: السعة الحقيقية، سرعة الشحن، وإيه اللي يتاخد في الطيارة</h3><p>ليه الـ 10,000 مش بتشحن موبايلك 3 مرات، وإزاي تختار الوات الصح.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="العناية الشخصية" href="sunscreen.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="واقي شمس على الشط" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <circle cx="250" cy="52" r="26" fill="#D9A22B"/>
 <g stroke="#F0C766" stroke-width="4" stroke-linecap="round"><path d="M250 12v10"/><path d="M250 82v10"/><path d="M210 52h10"/><path d="M280 52h10"/><path d="M222 24l7 7"/><path d="M271 73l7 7"/><path d="M278 24l-7 7"/></g>
 <path d="M0 140c50-14 90 6 160-6s110-4 160 4v42H0z" fill="#E9D3A6"/>
@@ -128,20 +154,14 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <rect x="92" y="58" width="56" height="92" rx="14" fill="#F4F8F8"/>
 <rect x="104" y="38" width="32" height="24" rx="5" fill="#C8436B"/>
 <rect x="100" y="86" width="40" height="30" rx="5" fill="#D9A22B"/>
-<text x="120" y="106" font-family="sans-serif" font-weight="700" font-size="13" fill="#0A2A33" text-anchor="middle">50+</text></svg></span><span class="tag">العناية الشخصية</span><h3>واقي الشمس في مصر: SPF كام، وكمية قد إيه، وتجدده إمتى</h3><p>الفرق بين 30 و50 أصغر مما تتخيل. الكمية وإعادة الوضع هما اللي بيفرقوا.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="desert-trip.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="خيمة في صحرا سينا بالليل" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
-<g fill="#F4F8F8"><circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="18" r="1.2"/><circle cx="140" cy="36" r="1.4"/><circle cx="200" cy="20" r="1.2"/><circle cx="62" cy="62" r="1.1"/><circle cx="180" cy="56" r="1.3"/></g>
-<circle cx="262" cy="40" r="18" fill="#F0C766"/><circle cx="270" cy="34" r="16" fill="#0D3B47"/>
-<path d="M0 118l60-50 40 30 50-44 70 64 40-26 60 40v48H0z" fill="#5E4B3A"/>
-<path d="M0 140c60-24 120-10 170-2s110-6 150-10v52H0z" fill="#E9D3A6"/>
-<path d="M96 146l34-54 34 54z" fill="#D9A22B"/><path d="M130 92l-10 54h20z" fill="#0A2A33"/>
-<path d="M210 150l6-14h16l6 14z" fill="#0A2A33"/><path d="M216 136c4-14 12-14 16 0" fill="#C8436B"/><path d="M220 134c2-8 6-8 8 0" fill="#F0C766"/></svg></span><span class="tag">رحلات وتخييم</span><h3>شنطة رحلة الصحرا في سينا: إيه اللي تاخده وإيه اللي تسيبه</h3><p>من ناس عايشة في دهب: المية، اللبس، الكشاف، وأهم حاجة بتتنسي.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="fan-or-cooler.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="مروحة عمود" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<text x="120" y="106" font-family="sans-serif" font-weight="700" font-size="13" fill="#0A2A33" text-anchor="middle">50+</text></svg></span><span class="tag">العناية الشخصية</span><h3>واقي الشمس في مصر: SPF كام، وكمية قد إيه، وتجدده إمتى</h3><p>الفرق بين 30 و50 أصغر مما تتخيل. الكمية وإعادة الوضع هما اللي بيفرقوا.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="رحلات وتخييم" href="desert-trip.html"><span class="card-art"><img class="art photo" src="img/sinai-mountains.jpg" alt="جبال جنوب سينا وقت الغروب" loading="lazy"></span><span class="tag">رحلات وتخييم</span><h3>شنطة رحلة الصحرا في سينا: إيه اللي تاخده وإيه اللي تسيبه</h3><p>من ناس عايشة في دهب: المية، اللبس، الكشاف، وأهم حاجة بتتنسي.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="البيت" href="fan-or-cooler.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="مروحة عمود" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <circle cx="56" cy="44" r="20" fill="#D9A22B"/>
 <rect x="40" y="152" width="240" height="8" rx="4" fill="#164F5E"/>
 <rect x="154" y="104" width="12" height="44" fill="#7FA3AC"/><ellipse cx="160" cy="150" rx="34" ry="7" fill="#7FA3AC"/>
 <circle cx="160" cy="74" r="48" fill="none" stroke="#F4F8F8" stroke-width="4"/>
 <g fill="#F0C766"><ellipse cx="160" cy="52" rx="10" ry="20"/><ellipse cx="160" cy="52" rx="10" ry="20" transform="rotate(120 160 74)"/><ellipse cx="160" cy="52" rx="10" ry="20" transform="rotate(240 160 74)"/></g>
 <circle cx="160" cy="74" r="8" fill="#0A2A33"/>
-<g stroke="#7FA3AC" stroke-width="3" fill="none" stroke-linecap="round"><path d="M224 56c14 0 14 10 30 10"/><path d="M228 76c14 0 14 10 34 10"/><path d="M224 96c14 0 14 10 30 10"/></g></svg></span><span class="tag">البيت</span><h3>مروحة ولا مبرّد هواء ولا تكييف؟ إزاي تختار لصيف مصر</h3><p>المبرّد بيشتغل كويس في الجو الناشف وبيتعب في الرطوبة. اعرف إيه اللي يناسب مدينتك.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="water-filter.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="إبريق فلتر مية" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<g stroke="#7FA3AC" stroke-width="3" fill="none" stroke-linecap="round"><path d="M224 56c14 0 14 10 30 10"/><path d="M228 76c14 0 14 10 34 10"/><path d="M224 96c14 0 14 10 30 10"/></g></svg></span><span class="tag">البيت</span><h3>مروحة ولا مبرّد هواء ولا تكييف؟ إزاي تختار لصيف مصر</h3><p>المبرّد بيشتغل كويس في الجو الناشف وبيتعب في الرطوبة. اعرف إيه اللي يناسب مدينتك.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="البيت" href="water-filter.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="إبريق فلتر مية" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <rect x="40" y="152" width="240" height="8" rx="4" fill="#164F5E"/>
 <path d="M104 46h88l-8 106h-72z" fill="#F4F8F8" opacity=".95"/>
 <path d="M112 92h72l-5 56h-62z" fill="#5DB7C4"/>
@@ -149,11 +169,11 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <path d="M192 64c22 0 26 22 26 40s-10 30-28 30" stroke="#F4F8F8" stroke-width="8" fill="none"/>
 <path d="M98 46l-14-8h24z" fill="#F4F8F8"/>
 <path d="M240 70c-10 16-14 24-14 30a14 14 0 0028 0c0-6-4-14-14-30z" fill="#5DB7C4"/>
-<path d="M60 90c-6 10-9 15-9 19a9 9 0 0018 0c0-4-3-9-9-19z" fill="#D9A22B"/></svg></span><span class="tag">البيت</span><h3>فلتر المية للبيت: إبريق، حنفية، ولا مراحل تحت الحوض؟</h3><p>كل نوع بيشيل إيه، وبيتكلّف قد إيه في الشمعات على مدار السنة.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="earbuds.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="سماعات لاسلكية وعلبتها" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<path d="M60 90c-6 10-9 15-9 19a9 9 0 0018 0c0-4-3-9-9-19z" fill="#D9A22B"/></svg></span><span class="tag">البيت</span><h3>فلتر المية للبيت: إبريق، حنفية، ولا مراحل تحت الحوض؟</h3><p>كل نوع بيشيل إيه، وبيتكلّف قد إيه في الشمعات على مدار السنة.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="إلكترونيات" href="earbuds.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="سماعات لاسلكية وعلبتها" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <g stroke="#D9A22B" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"><path d="M54 70q10 20 0 40"/><path d="M40 60q16 30 0 60"/><path d="M266 70q-10 20 0 40"/><path d="M280 60q-16 30 0 60"/></g>
 <rect x="104" y="96" width="112" height="62" rx="28" fill="#F4F8F8"/><rect x="104" y="96" width="112" height="14" rx="7" fill="#7FA3AC"/><circle cx="160" cy="134" r="4" fill="#D9A22B"/>
 <g><circle cx="128" cy="62" r="20" fill="#F4F8F8"/><circle cx="128" cy="62" r="9" fill="#0A2A33"/><rect x="122" y="66" width="12" height="34" rx="6" fill="#F4F8F8"/></g>
-<g><circle cx="192" cy="62" r="20" fill="#F4F8F8"/><circle cx="192" cy="62" r="9" fill="#0A2A33"/><rect x="186" y="66" width="12" height="34" rx="6" fill="#F4F8F8"/></g></svg></span><span class="tag">إلكترونيات</span><h3>سماعات بلوتوث لاسلكية: إيه اللي يفرق فعلًا وإيه اللي كلام إعلانات</h3><p>البطارية، عزل الضوضاء، المايك في المكالمات، والمقاومة للعرق.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="snorkel.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="ماسك وسنوركل فوق الشعاب" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<g><circle cx="192" cy="62" r="20" fill="#F4F8F8"/><circle cx="192" cy="62" r="9" fill="#0A2A33"/><rect x="186" y="66" width="12" height="34" rx="6" fill="#F4F8F8"/></g></svg></span><span class="tag">إلكترونيات</span><h3>سماعات بلوتوث لاسلكية: إيه اللي يفرق فعلًا وإيه اللي كلام إعلانات</h3><p>البطارية، عزل الضوضاء، المايك في المكالمات، والمقاومة للعرق.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="رحلات وتخييم" href="snorkel.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="ماسك وسنوركل فوق الشعاب" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <rect width="320" height="60" fill="#1F6E7C"/>
 <path d="M0 60c40-8 80 8 120 0s80-8 120 0 60 6 80 2v4H0z" fill="#3FA0AE"/>
 <path d="M0 180v-30c30-10 50 4 80-6s40-22 70-10 40 20 70 14 60-14 100-4v36z" fill="#E9D3A6"/>
@@ -162,7 +182,7 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <rect x="104" y="76" width="112" height="50" rx="22" fill="#0A2A33"/>
 <rect x="114" y="84" width="40" height="34" rx="14" fill="#9FD3DC"/><rect x="166" y="84" width="40" height="34" rx="14" fill="#9FD3DC"/>
 <path d="M218 98h14V30" stroke="#D9A22B" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="224" y="18" width="16" height="14" rx="4" fill="#C8436B"/>
-<g fill="#F0C766"><path d="M70 92l14-8v16z"/><ellipse cx="62" cy="92" rx="12" ry="7"/></g></svg></span><span class="tag">رحلات وتخييم</span><h3>ماسك وسنوركل لأول مرة: إزاي تختار طقم مريح ومش بيدخّل مية</h3><p>اختبار المقاس في 5 ثواني، والفرق بين الماسك الكامل والعادي، ونصايح من دهب.</p><span class="more">اقرا الدليل ←</span></a><a class="card" href="amazon-safe.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="كرتونة شحنة مع علامة صح" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<g fill="#F0C766"><path d="M70 92l14-8v16z"/><ellipse cx="62" cy="92" rx="12" ry="7"/></g></svg></span><span class="tag">رحلات وتخييم</span><h3>ماسك وسنوركل لأول مرة: إزاي تختار طقم مريح ومش بيدخّل مية</h3><p>اختبار المقاس في 5 ثواني، والفرق بين الماسك الكامل والعادي، ونصايح من دهب.</p><span class="more">اقرا الدليل ←</span></a><a class="card" data-cat="نصايح شراء" href="amazon-safe.html"><span class="card-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="كرتونة شحنة مع علامة صح" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <rect x="40" y="152" width="240" height="8" rx="4" fill="#164F5E"/>
 <path d="M92 76h108v74H92z" fill="#E9D3A6"/><path d="M92 76l20-22h108l-20 22z" fill="#F0C766"/><path d="M200 76l20-22v74l-20 22z" fill="#D9A22B"/>
 <rect x="136" y="76" width="20" height="30" fill="#D9A22B"/>
@@ -184,6 +204,25 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <p><a href="about.html">اعرف أكتر عن الموقع</a></p>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><nav aria-label="روابط"><a href="about.html">عن الموقع</a><a href="disclosure.html">الإفصاح عن العمولة</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">تواصل معانا</a></nav><p>بصفتنا شريك في برنامج أمازون للتسويق بالعمولة، بنكسب من عمليات الشراء المؤهلة. الأسعار والتوافر بيتغيّروا، والمرجع دايمًا صفحة المنتج على أمازون مصر.</p><p>© 2026 وردة دهب · Warda Dahab · دهب، جنوب سيناء</p></div></footer></div><script>(function(){var T={};var p=new URLSearchParams(location.search),c=p.get('utm_campaign')||'';if(p.get('utm_source')!=='meta'||!/^[a-z0-9_-]{1,40}$/.test(c))return;var q='utm_source=meta&utm_campaign='+c;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('amazon.eg')>-1){if(T[c])a.setAttribute('href',h.replace(/tag=[^&]+/,'tag='+T[c]));}else if(!/^(https?:|mailto:|#)/.test(h)){var x=h.split('#');a.setAttribute('href',x[0]+(x[0].indexOf('?')>-1?'&':'?')+q+(x[1]?'#'+x[1]:''));}});})();</script>
+<footer class="foot"><div class="wrap"><nav aria-label="روابط"><a href="about.html">عن الموقع</a><a href="disclosure.html">الإفصاح عن العمولة</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">تواصل معانا</a></nav><p>بصفتنا شريك في برنامج أمازون للتسويق بالعمولة، بنكسب من عمليات الشراء المؤهلة. الأسعار والتوافر بيتغيّروا، والمرجع دايمًا صفحة المنتج على أمازون مصر.</p><p>© 2026 وردة دهب · Warda Dahab · دهب، جنوب سيناء</p></div></footer></div><script>(function(){
+function each(s,f,r){(r||document).querySelectorAll(s).forEach(f)}
+each('.tool',function(t){
+ var fn=window['WD_'+t.dataset.tool];var out=t.querySelector('.answer');
+ function state(){var s={};each('[data-group]',function(g){var on=g.querySelector('[aria-pressed="true"]');s[g.dataset.group]=on?on.dataset.v:null},t);
+  each('input[type=range]',function(r){s[r.name]=+r.value;var v=t.querySelector('[data-show="'+r.name+'"]');if(v)v.textContent=(+r.value).toLocaleString('en-US')},t);return s}
+ function run(){if(fn&&out)out.innerHTML=fn(state())}
+ each('[data-group] .chip',function(c){c.addEventListener('click',function(){each('.chip',function(x){x.setAttribute('aria-pressed','false')},c.parentNode);c.setAttribute('aria-pressed','true');run()})},t);
+ each('input[type=range]',function(r){r.addEventListener('input',run)},t);
+ var cl=t.querySelector('.checks');
+ if(cl){var key='wd-'+t.dataset.tool,saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  var boxes=cl.querySelectorAll('input'),bar=t.querySelector('.prog i'),cnt=t.querySelector('[data-count]');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});if(bar)bar.style.width=(100*n/boxes.length)+'%';if(cnt)cnt.textContent=n.toLocaleString('en-US')+' من '+boxes.length.toLocaleString('en-US')}
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',function(){saved[i]=b.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}upd()})});upd()}
+ run();
+});
+var f=document.querySelector('.filters');
+if(f){f.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;each('.chip',function(x){x.setAttribute('aria-pressed','false')},f);c.setAttribute('aria-pressed','true');
+ each('.cards .card',function(k){k.hidden=c.dataset.v!=='all'&&k.dataset.cat!==c.dataset.v})})}
+})();</script><script>(function(){var T={};var p=new URLSearchParams(location.search),c=p.get('utm_campaign')||'';if(p.get('utm_source')!=='meta'||!/^[a-z0-9_-]{1,40}$/.test(c))return;var q='utm_source=meta&utm_campaign='+c;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('amazon.eg')>-1){if(T[c])a.setAttribute('href',h.replace(/tag=[^&]+/,'tag='+T[c]));}else if(!/^(https?:|mailto:|#)/.test(h)){var x=h.split('#');a.setAttribute('href',x[0]+(x[0].indexOf('?')>-1?'&':'?')+q+(x[1]?'#'+x[1]:''));}});})();</script>
 </body>
 </html>

@@ -5,6 +5,13 @@
 import os, sys, html, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art import ART
+PHOTO = {"desert-trip.html": ('img/sinai-mountains.jpg', 'جبال جنوب سينا وقت الغروب')}
+def pic(f):
+    if f in PHOTO:
+        src, alt = PHOTO[f]
+        return f'<img class="art photo" src="{src}" alt="{alt}" loading="lazy">'
+    return ART[f]
+from tools import TOOLS, CSS as TOOL_CSS, JS as TOOL_JS
 PAGES = []
 
 BRAND = "وردة دهب"
@@ -45,9 +52,15 @@ p{margin:0}
 .nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95rem}
 .nav a{color:var(--on-sea);text-decoration:none;padding-block:4px;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--gold)}
-.hero{background:var(--sea);color:var(--on-sea);position:relative;overflow:hidden}
+.hero{background:linear-gradient(270deg,rgba(10,42,51,.82) 0%,rgba(10,42,51,.5) 45%,rgba(10,42,51,0) 85%),url(img/dahab-sunset.jpg) center 70%/cover,var(--sea);color:#F4F8F8;position:relative;overflow:hidden}
+.hero .wrap{min-height:min(62vh,460px);display:flex;flex-direction:column;justify-content:center}
+.photo{object-fit:cover;aspect-ratio:16/9}
+.about-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0}
+.about-photos figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.about-photos img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.about-photos figcaption{font-size:.88rem;color:var(--muted)}
 .hero .wrap{padding-block:44px 64px;position:relative}
-.hero::after{content:"";position:absolute;inset-inline-end:-70px;bottom:-150px;width:300px;height:300px;border-radius:50%;background:var(--gold);opacity:.95}
+.hero::after{display:none;content:"";position:absolute;inset-inline-end:-70px;bottom:-150px;width:300px;height:300px;border-radius:50%;background:var(--gold);opacity:.95}
 .hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:700;max-width:14ch;position:relative;z-index:1}
 .hero h1 span{color:var(--gold)}
 .hero p{max-width:34em;margin-top:16px;font-size:1.08rem;position:relative;z-index:1}
@@ -135,8 +148,8 @@ def page(fname, title, desc, body):
             f'<meta name="description" content="{html.escape(desc)}">\n'
             f'<link rel="icon" href="{ICON}">\n<link rel="canonical" href="{BASE}{"" if fname=="index.html" else fname}">\n'
             f'<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n'
-            f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{FONTS}\n<style>{CSS}</style>\n')
-    inner = f'<div dir="rtl" lang="ar">{header(fname)}{body}{footer()}</div>{AD_JS}'
+            f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{FONTS}\n<style>{CSS}{TOOL_CSS}</style>\n')
+    inner = f'<div dir="rtl" lang="ar">{header(fname)}{body}{footer()}</div>{TOOL_JS}{AD_JS}'
     full = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'{head}</head>\n<body>\n{inner}\n</body>\n</html>\n')
@@ -397,16 +410,19 @@ for g in GUIDES:
             f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="index.html#guides">أدلة الشراء</a> ‹ {g["tag"]}</p>'
             f'<h1>{g["title"]}</h1><p class="lead">{g["lead"]}</p>'
             f'<p class="meta">آخر تحديث: {UPDATED} · فريق {BRAND}</p>'
-            f'<figure class="hero-art">{ART[g["file"]]}</figure>'
+            f'<figure class="hero-art">{pic(g["file"])}</figure>'
             f'<div class="sum"><h2>باختصار</h2><ul>{summ}</ul></div>'
+            f'{TOOLS.get(g["file"], "")}'
             f'<p class="note">{DISCLOSURE_SHORT}</p>'
             f'{secs}{g.get("extra", "")}{cta}'
             f'</article></main>')
     page(g["file"], f'{g["title"]} | {BRAND}', g["excerpt"], body)
 
 # ---------------------------------------------------------------- home
+cats = list(dict.fromkeys(g['tag'] for g in GUIDES))
+filters = '<button type="button" class="chip" data-v="all" aria-pressed="true">الكل</button>' + ''.join(f'<button type="button" class="chip" data-v="{c}" aria-pressed="false">{c}</button>' for c in cats)
 cards = "".join(
-    f'<a class="card" href="{g["file"]}"><span class="card-art">{ART[g["file"]]}</span><span class="tag">{g["tag"]}</span><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="more">اقرا الدليل ←</span></a>'
+    f'<a class="card" data-cat="{g["tag"]}" href="{g["file"]}"><span class="card-art">{pic(g["file"])}</span><span class="tag">{g["tag"]}</span><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="more">اقرا الدليل ←</span></a>'
     for g in GUIDES)
 home = f"""
 <section class="hero"><div class="wrap">
@@ -417,7 +433,7 @@ home = f"""
 <main class="wrap">
 <section id="guides">
 <div class="sec-head"><h2>أدلة الشراء</h2><p>كل دليل بيجاوب سؤال واحد: أختار إزاي؟</p></div>
-<div class="cards">{cards}</div>
+<div class="filters" role="group" aria-label="الأقسام">{filters}</div><div class="cards">{cards}</div>
 </section>
 <section>
 <div class="sec-head"><h2>بنكتب إزاي</h2><p>أربع قواعد ماشيين عليها في كل دليل.</p></div>
@@ -445,6 +461,7 @@ def simple(fname, title, desc, inner):
 simple("about.html", "عن الموقع", f"مين ورا {BRAND} وبنكتب إزاي.", f"""
 <p class="lead">{BRAND} موقع مصري مستقل لأدلة الشراء. هدفنا بسيط: تشتري الحاجة المناسبة ليك من أول مرة.</p>
 <h2>إحنا فين</h2>
+<div class="about-photos"><figure><img src="img/wiebke.jpg" alt="ويبكه في مطعم سمك في دهب" loading="lazy"><figcaption>ويبكه، صاحبة وردة دهب، في مطعم سمك في دهب</figcaption></figure><figure><img src="img/dahab-cats.jpg" alt="قطط نايمة على سور مطعم على البحر في دهب" loading="lazy"><figcaption>جيراننا على الكورنيش في دهب</figcaption></figure></div>
 <p>الموقع بيتكتب من دهب في جنوب سيناء. مدينة صغيرة على البحر الأحمر، أقرب مول كبير منها على بُعد ساعات، فالشراء أونلاين عندنا مش رفاهية. ده اللي خلّانا ندقق في كل طلب قبل ما نطلبه، ومن هنا جت فكرة الموقع.</p>
 <h2>بنكتب عن إيه</h2>
 <ul><li>المطبخ والأجهزة المنزلية</li><li>الموبايلات وإكسسواراتها والإلكترونيات</li><li>العناية الشخصية والجمال</li><li>الرحلات، التخييم، والبحر</li></ul>
