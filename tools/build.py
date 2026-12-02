@@ -347,7 +347,7 @@ for g in GUIDES:
     cta = ""
     if g["q"]:
         from urllib.parse import quote
-        cta = f'<a class="btn" href="https://www.amazon.eg/s?k={quote(g["q"])}" rel="nofollow noopener" target="_blank">شوف المتاح على أمازون مصر</a>'
+        cta = f'<a class="btn" href="https://www.amazon.eg/s?k={quote(g["q"])}&tag=wardadahab-21" rel="nofollow noopener" target="_blank">شوف المتاح على أمازون مصر</a>'
     body = (f'<main><article class="wrap narrow article">'
             f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="index.html#guides">أدلة الشراء</a> ‹ {g["tag"]}</p>'
             f'<h1>{g["title"]}</h1><p class="lead">{g["lead"]}</p>'
