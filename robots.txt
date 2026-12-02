@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wardadahab.circway.com/sitemap.xml
