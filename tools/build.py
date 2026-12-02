@@ -3,6 +3,8 @@
 # out/site/      -> complete HTML documents, ready for any static host
 # out/artifact/  -> index fragment for the preview page
 import os, sys, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from art import ART
 PAGES = []
 
 BRAND = "وردة دهب"
@@ -78,6 +80,11 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 .sum{background:var(--sea);color:var(--on-sea);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
 .sum h2{margin:0;color:var(--gold)}
 .sum a{color:var(--on-sea)}
+.art{display:block;width:100%;height:auto}
+.hero-art{margin:0;border-radius:16px;overflow:hidden}
+.card{overflow:hidden}
+.card-art{display:block;margin:-22px -22px 4px;}
+.card-art .art{aspect-ratio:16/9;object-fit:cover}
 .pick{border:2px solid var(--gold);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
 .pick h2{margin:0;font-size:1.3rem}
 .btn{align-self:flex-start;background:var(--gold);color:#1B1403;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 20px}
@@ -373,15 +380,16 @@ for g in GUIDES:
             f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="index.html#guides">أدلة الشراء</a> ‹ {g["tag"]}</p>'
             f'<h1>{g["title"]}</h1><p class="lead">{g["lead"]}</p>'
             f'<p class="meta">آخر تحديث: {UPDATED} · فريق {BRAND}</p>'
+            f'<figure class="hero-art">{ART[g["file"]]}</figure>'
+            f'<div class="sum"><h2>باختصار</h2><ul>{summ}</ul></div>'
             f'<p class="note">{DISCLOSURE_SHORT}</p>'
-            f'{secs}{g.get("extra", "")}'
-            f'<div class="sum"><h2>الخلاصة</h2><ul>{summ}</ul></div>{cta}'
+            f'{secs}{g.get("extra", "")}{cta}'
             f'</article></main>')
     page(g["file"], f'{g["title"]} | {BRAND}', g["excerpt"], body)
 
 # ---------------------------------------------------------------- home
 cards = "".join(
-    f'<a class="card" href="{g["file"]}"><span class="tag">{g["tag"]}</span><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="more">اقرا الدليل ←</span></a>'
+    f'<a class="card" href="{g["file"]}"><span class="card-art">{ART[g["file"]]}</span><span class="tag">{g["tag"]}</span><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="more">اقرا الدليل ←</span></a>'
     for g in GUIDES)
 home = f"""
 <section class="hero"><div class="wrap">
