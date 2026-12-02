@@ -2,7 +2,7 @@
 # Generates the Warda Dahab static site.
 # out/site/      -> complete HTML documents, ready for any static host
 # out/artifact/  -> index fragment for the preview page
-import os, sys, html
+import os, sys, html, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art import ART
 PAGES = []
@@ -113,13 +113,30 @@ def footer():
             f'<p>© 2026 {BRAND} · {BRAND_LATIN} · دهب، جنوب سيناء</p></div></footer>')
 
 
+# Paid-ad measurement without cookies or pixel.
+# Ad links look like  …/air-fryer.html?utm_source=meta&utm_campaign=airfryer
+# For such visits the Amazon button uses the Amazon tracking ID listed here for that campaign,
+# so Amazon's reports show clicks and orders per campaign. Campaigns not listed keep the main tag.
+# Create each tracking ID in the Amazon Associates account first, then add it here and rebuild.
+AD_TAGS = {
+    # "airfryer": "xxxxxxxx-21",
+}
+AD_JS = ("<script>(function(){var T=" + json.dumps(AD_TAGS) + ";var p=new URLSearchParams(location.search),c=p.get('utm_campaign')||'';"
+         "if(p.get('utm_source')!=='meta'||!/^[a-z0-9_-]{1,40}$/.test(c))return;"
+         "var q='utm_source=meta&utm_campaign='+c;"
+         "document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');"
+         "if(h.indexOf('amazon.eg')>-1){if(T[c])a.setAttribute('href',h.replace(/tag=[^&]+/,'tag='+T[c]));}"
+         "else if(!/^(https?:|mailto:|#)/.test(h)){var x=h.split('#');"
+         "a.setAttribute('href',x[0]+(x[0].indexOf('?')>-1?'&':'?')+q+(x[1]?'#'+x[1]:''));}});})();</script>")
+
+
 def page(fname, title, desc, body):
     head = (f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             f'<meta name="description" content="{html.escape(desc)}">\n'
             f'<link rel="icon" href="{ICON}">\n<link rel="canonical" href="{BASE}{"" if fname=="index.html" else fname}">\n'
             f'<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n'
             f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{FONTS}\n<style>{CSS}</style>\n')
-    inner = f'<div dir="rtl" lang="ar">{header(fname)}{body}{footer()}</div>'
+    inner = f'<div dir="rtl" lang="ar">{header(fname)}{body}{footer()}</div>{AD_JS}'
     full = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'{head}</head>\n<body>\n{inner}\n</body>\n</html>\n')
@@ -464,6 +481,8 @@ simple("privacy.html", "سياسة الخصوصية", "بنجمع إيه وما 
 <p>مفيش تسجيل حسابات ولا نماذج ولا تعليقات على الموقع، فإحنا مش بنجمع اسمك ولا إيميلك ولا رقمك. شركة الاستضافة ممكن تسجّل بيانات تقنية عادية زي عنوان الـ IP ونوع المتصفح عشان الموقع يشتغل ويتأمّن.</p>
 <h2>الروابط الخارجية</h2>
 <p>لما تدوس على رابط لأمازون مصر بتنتقل لموقع أمازون، وهناك أمازون ممكن تستخدم ملفات تعريف الارتباط (كوكيز) عشان تعرف إن الزيارة جاية من عندنا. استخدامك لموقع أمازون بيخضع لسياسة الخصوصية بتاعتهم.</p>
+<h2>الإعلانات</h2>
+<p>ممكن توصل للموقع من إعلان لينا على فيسبوك أو إنستجرام. رابط الإعلان بيبقى فيه اسم الحملة بس. لو دوست بعدها على رابط أمازون، بنبعت لأمازون علامة باسم الحملة عشان نعرف أنهي إعلان كان مفيد. مفيش كوكيز من عندنا، ومفيش بيكسل تتبّع، ومفيش أي بيانات شخصية عنك بتتخزن عندنا. فيسبوك وإنستجرام ليهم سياسة الخصوصية بتاعتهم.</p>
 <h2>الخطوط</h2>
 <p>الموقع بيحمّل الخطوط العربية من خدمة Google Fonts، وده معناه إن متصفحك بيتصل بسيرفرات جوجل عشان يجيب ملفات الخط.</p>
 <h2>الأطفال</h2>
