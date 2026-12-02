@@ -3,6 +3,8 @@
 # out/site/      -> complete HTML documents, ready for any static host
 # out/artifact/  -> index fragment for the preview page
 import os, sys, html, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from art import ART
 PAGES = []
 
 BRAND = "وردة دهب"
@@ -78,6 +80,13 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 .sum{background:var(--sea);color:var(--on-sea);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
 .sum h2{margin:0;color:var(--gold)}
 .sum a{color:var(--on-sea)}
+.art{display:block;width:100%;height:auto}
+.hero-art{margin:0;border-radius:16px;overflow:hidden}
+.card{overflow:hidden}
+.card-art{display:block;margin:-22px -22px 4px;}
+.card-art .art{aspect-ratio:16/9;object-fit:cover}
+.pick{border:2px solid var(--gold);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.pick h2{margin:0;font-size:1.3rem}
 .btn{align-self:flex-start;background:var(--gold);color:#1B1403;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 20px}
 .btn:hover{filter:brightness(1.06)}
 .foot{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
@@ -351,6 +360,17 @@ GUIDES[4:4] = [
  ),
 ]
 
+PICKS = {
+ "air-fryer.html": ("B0GD7K4M6Z", "Fresh Air Fryer FAF-D1500B، سعة 5 لتر", ["5 لتر: مناسبة لأسرة من 3 لـ 4 أفراد", "قدرة 1500 وات، في النطاق اللي بننصح بيه", "ماركة مصرية، والضمان والصيانة أسهل محليًا", "شاشة ديجيتال لضبط الحرارة والوقت"]),
+ "power-bank.html": ("B0FRGNN2CR", "Anker باور بانك 10,000 مللي أمبير، 22.5 وات", ["10,000 مللي أمبير: حوالي شحنتين لموبايل متوسط", "22.5 وات: أسرع من الحد الأدنى اللي محتاجه أغلب الموبايلات", "منفذ USB-C ومعاه كابل", "أقل بكتير من حد الطيارة، ينفع في شنطة اليد"]),
+ "sunscreen.html": ("B09SLF5ZH8", "La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF50+", ["SPF 50+ للبحر والصحرا", "واسع الطيف وبيغطي UVA الطويلة", "قوام سايل خفيف يناسب البشرة الدهنية والجو الحر", "من أكتر الواقيات تقييمًا على أمازون مصر"]),
+ "desert-trip.html": ("B0B56HFXDM", "كشاف راس بيتشحن USB، قوة 300 لومن", ["كشاف راس: إيديك تفضل فاضية", "بيتشحن بالـ USB، يعني ينفع تشحنه من الباور بانك", "خفيف، ومناسب لليلة في المخيم", "تقييمات كتير من مشترين في مصر"]),
+ "fan-or-cooler.html": ("B09T3SYPSX", "Tefal Silence Force VG4130EE مروحة عمود", ["مروحة عمود بتتنقل من أوضة لأوضة", "صوت هادي، مناسبة لأوضة النوم", "ريموت وتايمر لحد 8 ساعات", "استهلاك قليل مقارنة بالتكييف"]),
+ "water-filter.html": ("B01MZZI7OI", "BRITA إبريق فلتر MAXTRA ومعاه 3 شمعات", ["إبريق: أسهل بداية ومش محتاج تركيب", "بيقلل الكلور والجير، يعني طعم وريحة أحسن", "3 شمعات في العلبة، والشمعات البديلة متوفرة على أمازون مصر", "من أكتر الفلاتر تقييمًا على الموقع"]),
+ "earbuds.html": ("B0GNSJBNQM", "Soundcore R60i NC سماعات لاسلكية بعزل نشط", ["عزل ضوضاء نشط للمواصلات والسفر", "6 مايكات للمكالمات", "من Soundcore التابعة لـ Anker", "سعر متوسط مقارنة بالسماعات اللي فيها عزل"]),
+ "snorkel.html": ("B0CVX11NH9", "طقم ماسك وسنوركل للكبار، عدسة زجاج مقسّى", ["عدسة زجاج مقسّى مانعة للشبورة", "سنوركل بصمام علوي (Dry Top) ضد دخول المية", "ماسك عادي مع سنوركل منفصل، زي ما بننصح", "اعمل اختبار الشفط أول ما يوصلك"]),
+}
+
 
 def render_block(b):
     if isinstance(b, list):
@@ -362,22 +382,31 @@ for g in GUIDES:
     secs = "".join(f"<h2>{h}</h2>" + "".join(render_block(b) for b in blocks) for h, blocks in g["secs"])
     summ = "".join(f"<li>{x}</li>" for x in g["summary"])
     cta = ""
+    pk = PICKS.get(g["file"])
+    if pk:
+        asin, name, why = pk
+        lis = "".join(f"<li>{x}</li>" for x in why)
+        cta = (f'<section class="pick"><span class="tag">اختيار مناسب</span><h2>{name}</h2>'
+               f'<p>اخترناه لأنه بيطابق اللي في الدليل ده:</p><ul>{lis}</ul>'
+               f'<p class="meta">مش جرّبناه بنفسنا. الاختيار مبني على المواصفات وتقييمات المشترين على أمازون مصر. راجع السعر والتوافر وقت الشراء.</p>'
+               f'<a class="btn" href="https://www.amazon.eg/dp/{asin}?tag=wardadahab-21" rel="nofollow sponsored noopener" target="_blank">شوفه على أمازون مصر</a></section>')
     if g["q"]:
         from urllib.parse import quote
-        cta = f'<a class="btn" href="https://www.amazon.eg/s?k={quote(g["q"])}&tag=wardadahab-21" rel="nofollow noopener" target="_blank">شوف المتاح على أمازون مصر</a>'
+        cta += f'<p><a href="https://www.amazon.eg/s?k={quote(g["q"])}&tag=wardadahab-21" rel="nofollow sponsored noopener" target="_blank">أو شوف كل الاختيارات المتاحة على أمازون مصر</a></p>'
     body = (f'<main><article class="wrap narrow article">'
             f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="index.html#guides">أدلة الشراء</a> ‹ {g["tag"]}</p>'
             f'<h1>{g["title"]}</h1><p class="lead">{g["lead"]}</p>'
             f'<p class="meta">آخر تحديث: {UPDATED} · فريق {BRAND}</p>'
+            f'<figure class="hero-art">{ART[g["file"]]}</figure>'
+            f'<div class="sum"><h2>باختصار</h2><ul>{summ}</ul></div>'
             f'<p class="note">{DISCLOSURE_SHORT}</p>'
-            f'{secs}{g.get("extra", "")}'
-            f'<div class="sum"><h2>الخلاصة</h2><ul>{summ}</ul></div>{cta}'
+            f'{secs}{g.get("extra", "")}{cta}'
             f'</article></main>')
     page(g["file"], f'{g["title"]} | {BRAND}', g["excerpt"], body)
 
 # ---------------------------------------------------------------- home
 cards = "".join(
-    f'<a class="card" href="{g["file"]}"><span class="tag">{g["tag"]}</span><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="more">اقرا الدليل ←</span></a>'
+    f'<a class="card" href="{g["file"]}"><span class="card-art">{ART[g["file"]]}</span><span class="tag">{g["tag"]}</span><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="more">اقرا الدليل ←</span></a>'
     for g in GUIDES)
 home = f"""
 <section class="hero"><div class="wrap">
