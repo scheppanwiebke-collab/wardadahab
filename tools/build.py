@@ -517,7 +517,7 @@ simple("privacy.html", "سياسة الخصوصية", "بنجمع إيه وما 
 simple("contact.html", "تواصل معانا", f"إزاي تكلّم فريق {BRAND}.", f"""
 <p class="lead">عندك سؤال عن دليل، أو لقيت معلومة محتاجة تصحيح، أو عايزنا نكتب عن منتج معيّن؟ يهمّنا نسمع منك.</p>
 <h2>إنستجرام</h2>
-<p>ابعت لنا رسالة على حسابنا: <a href="https://www.instagram.com/sinaidesert" rel="noopener" target="_blank" dir="ltr">@sinaidesert</a></p>
+<p>ابعت لنا رسالة على حسابنا: <a href="https://www.instagram.com/hagatmamarena" rel="noopener" target="_blank" dir="ltr">@hagatmamarena</a></p>
 <h2>بنرد إمتى</h2>
 <p>بنحاول نرد في خلال يومين لتلاتة. لو سؤالك عن طلب أو شحنة أو استرجاع، ده عند خدمة عملاء أمازون مصر مباشرة، لأن البيع والشحن من عندهم.</p>
 <h2>تصحيح المعلومات</h2>
