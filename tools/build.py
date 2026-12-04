@@ -17,7 +17,7 @@ PAGES = []
 BRAND = "حاجات ماما رينا"
 BRAND_LATIN = "Hagat Mama Rena"
 # Amazon store ID. Old ID wardadahab-21 is closed; set the new one here when Amazon issues it, then rebuild.
-TAG = ""
+TAG = "hagatmamarena-21"
 def amz(url):
     return url + (("&" if "?" in url else "?") + "tag=" + TAG if TAG else "")
 UPDATED = "ديسمبر 2026"
