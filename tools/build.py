@@ -150,6 +150,7 @@ AD_JS = ("<script>(function(){var T=" + json.dumps(AD_TAGS) + ";var p=new URLSea
 def page(fname, title, desc, body):
     head = (f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             f'<meta name="description" content="{html.escape(desc)}">\n'
+            f'<meta name="p:domain_verify" content="a66c9a9bd515650bdc7a27c9345fa2a5">\n'
             f'<link rel="icon" href="{ICON}">\n<link rel="canonical" href="{BASE}{"" if fname=="index.html" else fname}">\n'
             f'<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n'
             f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{FONTS}\n<style>{CSS}{TOOL_CSS}</style>\n')
