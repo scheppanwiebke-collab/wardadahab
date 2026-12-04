@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://wardadahab.circway.com/sitemap.xml
+Sitemap: https://hagatmamarena.circway.com/sitemap.xml

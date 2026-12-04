@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Generates the Warda Dahab static site.
+# Generates the Hagat Mama Rena static site (formerly Warda Dahab).
 # out/site/      -> complete HTML documents, ready for any static host
 # out/artifact/  -> index fragment for the preview page
 import os, sys, html, json
@@ -14,11 +14,15 @@ def pic(f):
 from tools import TOOLS, CSS as TOOL_CSS, JS as TOOL_JS
 PAGES = []
 
-BRAND = "وردة دهب"
-BRAND_LATIN = "Warda Dahab"
+BRAND = "حاجات ماما رينا"
+BRAND_LATIN = "Hagat Mama Rena"
+# Amazon store ID. Old ID wardadahab-21 is closed; set the new one here when Amazon issues it, then rebuild.
+TAG = ""
+def amz(url):
+    return url + (("&" if "?" in url else "?") + "tag=" + TAG if TAG else "")
 UPDATED = "ديسمبر 2026"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
-BASE = "https://wardadahab.circway.com/"
+BASE = "https://hagatmamarena.circway.com/"
 ICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B47'/%3E%3Ccircle cx='32' cy='34' r='16' fill='%23D9A22B'/%3E%3C/svg%3E"
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">'
@@ -138,7 +142,7 @@ AD_JS = ("<script>(function(){var T=" + json.dumps(AD_TAGS) + ";var p=new URLSea
          "if(p.get('utm_source')!=='meta'||!/^[a-z0-9_-]{1,40}$/.test(c))return;"
          "var q='utm_source=meta&utm_campaign='+c;"
          "document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');"
-         "if(h.indexOf('amazon.eg')>-1){if(T[c])a.setAttribute('href',h.replace(/tag=[^&]+/,'tag='+T[c]));}"
+         "if(h.indexOf('amazon.eg')>-1){if(T[c])a.setAttribute('href',/tag=/.test(h)?h.replace(/tag=[^&]+/,'tag='+T[c]):h+(h.indexOf('?')>-1?'&':'?')+'tag='+T[c]);}"
          "else if(!/^(https?:|mailto:|#)/.test(h)){var x=h.split('#');"
          "a.setAttribute('href',x[0]+(x[0].indexOf('?')>-1?'&':'?')+q+(x[1]?'#'+x[1]:''));}});})();</script>")
 
@@ -402,10 +406,10 @@ for g in GUIDES:
         cta = (f'<section class="pick"><span class="tag">اختيار مناسب</span><h2>{name}</h2>'
                f'<p>اخترناه لأنه بيطابق اللي في الدليل ده:</p><ul>{lis}</ul>'
                f'<p class="meta">مش جرّبناه بنفسنا. الاختيار مبني على المواصفات وتقييمات المشترين على أمازون مصر. راجع السعر والتوافر وقت الشراء.</p>'
-               f'<a class="btn" href="https://www.amazon.eg/dp/{asin}?tag=wardadahab-21" rel="nofollow sponsored noopener" target="_blank">شوفه على أمازون مصر</a></section>')
+               f'<a class="btn" href="{amz(f'https://www.amazon.eg/dp/{asin}')}" rel="nofollow sponsored noopener" target="_blank">شوفه على أمازون مصر</a></section>')
     if g["q"]:
         from urllib.parse import quote
-        cta += f'<p><a href="https://www.amazon.eg/s?k={quote(g["q"])}&tag=wardadahab-21" rel="nofollow sponsored noopener" target="_blank">أو شوف كل الاختيارات المتاحة على أمازون مصر</a></p>'
+        cta += f'<p><a href="{amz('https://www.amazon.eg/s?k=' + quote(g["q"]))}" rel="nofollow sponsored noopener" target="_blank">أو شوف كل الاختيارات المتاحة على أمازون مصر</a></p>'
     body = (f'<main><article class="wrap narrow article">'
             f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="index.html#guides">أدلة الشراء</a> ‹ {g["tag"]}</p>'
             f'<h1>{g["title"]}</h1><p class="lead">{g["lead"]}</p>'
@@ -446,7 +450,7 @@ home = f"""
 </section>
 <section class="from">
 <h2>ليه {BRAND}؟</h2>
-<p>دهب معناها دهب، والوردة حاجة بتختارها بعناية. الموقع بيتكتب من دهب على البحر الأحمر، بين البحر والجبل، وده باين في المواضيع القريبة لقلبنا: الشمس، البحر، والصحرا. بس الأدلة لكل بيت في مصر، من المطبخ للموبايل.</p>
+<p>زي ما الأم بتختار حاجات بيتها: بعناية، ومن غير ما تدفع في حاجة مالهاش لازمة. الموقع بيتكتب من دهب على البحر الأحمر، وده باين في المواضيع القريبة لقلبنا: الشمس، البحر، والصحرا. بس الأدلة لكل بيت في مصر، من المطبخ للموبايل.</p>
 <p><a href="about.html">اعرف أكتر عن الموقع</a></p>
 </section>
 </main>
@@ -461,7 +465,7 @@ def simple(fname, title, desc, inner):
 simple("about.html", "عن الموقع", f"مين ورا {BRAND} وبنكتب إزاي.", f"""
 <p class="lead">{BRAND} موقع مصري مستقل لأدلة الشراء. هدفنا بسيط: تشتري الحاجة المناسبة ليك من أول مرة.</p>
 <h2>إحنا فين</h2>
-<div class="about-photos"><figure><img src="img/wiebke.jpg" alt="ويبكه في مطعم سمك في دهب" loading="lazy"><figcaption>ويبكه، صاحبة وردة دهب، في مطعم سمك في دهب</figcaption></figure><figure><img src="img/dahab-cats.jpg" alt="قطط نايمة على سور مطعم على البحر في دهب" loading="lazy"><figcaption>جيراننا على الكورنيش في دهب</figcaption></figure></div>
+<div class="about-photos"><figure><img src="img/wiebke.jpg" alt="ويبكه في مطعم سمك في دهب" loading="lazy"><figcaption>ويبكه، صاحبة الموقع، في مطعم سمك في دهب</figcaption></figure><figure><img src="img/dahab-cats.jpg" alt="قطط نايمة على سور مطعم على البحر في دهب" loading="lazy"><figcaption>جيراننا على الكورنيش في دهب</figcaption></figure></div>
 <p>الموقع بيتكتب من دهب في جنوب سيناء. مدينة صغيرة على البحر الأحمر، أقرب مول كبير منها على بُعد ساعات، فالشراء أونلاين عندنا مش رفاهية. ده اللي خلّانا ندقق في كل طلب قبل ما نطلبه، ومن هنا جت فكرة الموقع.</p>
 <h2>بنكتب عن إيه</h2>
 <ul><li>المطبخ والأجهزة المنزلية</li><li>الموبايلات وإكسسواراتها والإلكترونيات</li><li>العناية الشخصية والجمال</li><li>الرحلات، التخييم، والبحر</li></ul>
