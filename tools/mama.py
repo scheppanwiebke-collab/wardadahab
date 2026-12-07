@@ -5,6 +5,7 @@ from urllib.parse import quote
 
 IG = "https://www.instagram.com/hagatmamarena"
 PIN = "https://www.pinterest.com/hagatmamarena"
+WA = "https://whatsapp.com/channel/0029Vb8s5zn3LdQQKSrxIc1N"
 BASE = "https://hagatmamarena.circway.com/"
 
 SLOTS = {
@@ -191,9 +192,9 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <p>عايزة تعرفي مين اللي بيجيب لك العروض دي، وتقدري تثقي في الترشيحات ولا لأ؟ اقري حكايتي، وليه عملت حاجات ماما رينا، وإني ماما زيك بالظبط.</p>
 <p style="margin-top:16px"><a class="pill" href="about.html">اقري أكتر</a></p></div>
 </section>
-<section class="news" style="background:var(--blush)"><div class="box"><h2>ما يفوتكيش أي Deal!</h2><p>الـ Deals كل يوم على Instagram، والـ WhatsApp Channel قريب.</p>
+<section class="news" style="background:var(--blush)"><div class="box"><h2>ما يفوتكيش أي Deal!</h2><p>الـ Deals كل يوم على الـ WhatsApp Channel وعلى Instagram.</p>
 <a class="pill" href="{IG}" rel="noopener" target="_blank">Follow على Instagram</a>
-<a class="pill" href="whatsapp.html" style="background:#fff;color:var(--plum)!important">WhatsApp Channel (قريب)</a></div>
+<a class="pill" href="{WA}" rel="noopener" target="_blank" style="background:#fff;color:var(--plum)!important">Join WhatsApp Channel</a></div>
 </section>"""
     page("index.html", f"{BRAND} | Mama & Baby Deals من Amazon مصر",
          f"{BRAND}: Deals وMust Haves للحمل والبيبي والـ Toddler على Amazon.eg، بالعامية المصرية.", home)
@@ -327,10 +328,11 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     page("guides.html", f"Must Haves | {BRAND}", "قوايم Must Haves للأم والبيبي: شنطة الولادة، العناية، أول أكل، الحضانة، السفر، الحمام.", guides)
 
     # ------------------------------------------------------------ whatsapp
-    wa = phero("WhatsApp Channel", "الـ Deals على WhatsApp، قريب", n="01") + f"""<main class="wrap narrow">
-<p style="margin-top:24px">هنا هتوصلك الـ Deals أول بأول، من غير جروبات ومن غير رسايل كتير. الكانال لسه بيتجهز.</p>
-<p style="margin-top:16px"><a class="pill" href="{IG}" rel="noopener" target="_blank">لحد ما يجهز: Follow على Instagram</a></p></main>"""
-    page("whatsapp.html", f"WhatsApp Channel | {BRAND}", "WhatsApp Channel حاجات ماما رينا: قريب.", wa)
+    wa = phero("WhatsApp Channel", "الـ Deals على WhatsApp أول بأول", n="01") + f"""<main class="wrap narrow">
+<p style="margin-top:24px">في الـ Channel بتوصلك أحسن الـ Deals للأم والبيبي أول ما تنزل، من غير جروبات ومن غير ما حد يشوف رقمك.</p>
+<ul><li>Deals مختارة، مش كل حاجة</li><li>قوايم جديدة للـ Must Haves</li><li>تنبيه قبل مواسم التخفيضات: White Friday ورمضان والعيد</li></ul>
+<p style="margin-top:16px"><a class="pill" href="{WA}" rel="noopener" target="_blank">Join WhatsApp Channel</a></p></main>"""
+    page("whatsapp.html", f"WhatsApp Channel | {BRAND}", "WhatsApp Channel حاجات ماما رينا: الـ Deals أول بأول.", wa)
 
     # ------------------------------------------------------------ about
     about = phero("عني", "اعرفي مين ورا حاجات ماما رينا", n="07") + f"""<main class="wrap narrow article">
