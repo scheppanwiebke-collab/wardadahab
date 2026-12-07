@@ -16,7 +16,7 @@ SLOTS = {
  "05a": ("Wer steckt dahinter 1", "صورة 05: ماما رينا مع ابنها", "img/mama-beach.jpg"),
  "05b": ("Wer steckt dahinter 2", "صورة 05: ماما رينا", "img/mama-pregnant.jpg"),
  "06": ("Newsletter", "صورة 06: وقت اللعب", "img/mama-stroller.jpg"),
- "07": ("Über mich Kopf", "صورة 07: ماما رينا وابنها", "img/mama-baby-bed.jpg"),
+ "07": ("Über mich Kopf", "صورة 07: ماما رينا وابنها", "img/mama-baby-happy.jpg"),
  "08": ("Über mich Pakete", "صورة 08: ماما رينا والطلبات", "img/mama-parcels.jpg"),
  "09": ("Ratgeber Titel", "صورة 09: Flatlay", None),
  "11": ("Unterseiten Kopf", "صورة 11", None),
@@ -177,7 +177,7 @@ def footer_html():
 
 
 def phero(kicker, title, text="", cta="", n="01"):
-    return (f'<section class="phero" style="{bg(n)}">{"" if SLOTS[n][2] else slot(n)}<div class="panel">'
+    return (f'<section class="phero" style="{bg(n)}{";background-position:center top" if n == "07" else ""}">{"" if SLOTS[n][2] else slot(n)}<div class="panel">'
             f'<small>{kicker}</small><h1>{title}</h1>{f"<p>{text}</p>" if text else ""}{cta}</div></section>')
 
 
