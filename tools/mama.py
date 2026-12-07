@@ -9,15 +9,15 @@ WA = "https://whatsapp.com/channel/0029Vb8s5zn3LdQQKSrxIc1N"
 BASE = "https://hagatmamarena.circway.com/"
 
 SLOTS = {
- "01": ("Hero", "صورة 01: تفاصيل البيبي", None),
- "02": ("Kachel Deals", "صورة 02: Instagram على الموبايل", None),
- "03": ("Kachel Codes", "صورة 03: Coupon graphic", None),
- "04": ("Kachel Guides", "صورة 04: Guides graphic", None),
- "05a": ("Wer steckt dahinter 1", "صورة 05: ماما رينا مع ابنها", None),
- "05b": ("Wer steckt dahinter 2", "صورة 05: ماما رينا", None),
- "06": ("Newsletter", "صورة 06: وقت اللعب", None),
- "07": ("Über mich Kopf", "صورة 07: ماما رينا وابنها", None),
- "08": ("Über mich Pakete", "صورة 08: ماما رينا والطلبات", None),
+ "01": ("Hero", "صورة 01: تفاصيل البيبي", "img/hero-basket.jpg"),
+ "02": ("Kachel Deals", "صورة 02: Instagram على الموبايل", "img/mama-parcels.jpg"),
+ "03": ("Kachel Codes", "صورة 03: Coupon graphic", "img/tile-codes.jpg"),
+ "04": ("Kachel Guides", "صورة 04: Guides graphic", "img/tile-guides.jpg"),
+ "05a": ("Wer steckt dahinter 1", "صورة 05: ماما رينا مع ابنها", "img/mama-beach.jpg"),
+ "05b": ("Wer steckt dahinter 2", "صورة 05: ماما رينا", "img/mama-pregnant.jpg"),
+ "06": ("Newsletter", "صورة 06: وقت اللعب", "img/mama-stroller.jpg"),
+ "07": ("Über mich Kopf", "صورة 07: ماما رينا وابنها", "img/mama-baby-bed.jpg"),
+ "08": ("Über mich Pakete", "صورة 08: ماما رينا والطلبات", "img/mama-parcels.jpg"),
  "09": ("Ratgeber Titel", "صورة 09: Flatlay", None),
  "11": ("Unterseiten Kopf", "صورة 11", None),
 }
@@ -30,6 +30,14 @@ def slot(n, ratio="4/3", cls=""):
     return f'<span class="ph slot {cls}" style="aspect-ratio:{ratio}" role="img" aria-label="{label}"><span>{label}</span></span>'
 
 
+GIMG = {'hospital-bag': 'guide-hospital', 'baby-care': 'guide-babycare', 'first-foods': 'guide-firstfoods', 'nursery-start': 'guide-nursery', 'travel-toddler': 'guide-travel', 'bath-time': 'guide-bath'}
+
+
+def gimg(g, ratio):
+    k = g["file"].replace(".html", "")
+    return f'<img class="ph" style="aspect-ratio:{ratio}" src="img/{GIMG[k]}.jpg" alt="" loading="lazy">' if k in GIMG else slot("09", ratio)
+
+
 def bg(n):
     src = SLOTS[n][2]
     return f"background-image:url({src})" if src else ""
@@ -37,8 +45,8 @@ def bg(n):
 
 MAMA_CSS = """
 /* Layout after mamasachen.de: pink bands, white rounded cards, plum pill buttons, photo heroes with a rounded pink panel */
-:root{--pink:#E09DD2;--plum:#8E2D7A;--blush:#F1D0EA;--plum-ink:#541B48}
-body{font-family:"DM Sans","Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.75;background:#fff;color:#1F1A1E}
+:root{--pink:#BCC8A8;--plum:#4F6B45;--blush:#EFE8D8;--plum-ink:#2C3D27;--gold:#C9A44C}
+body{font-family:"DM Sans","Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.75;background:#fff;color:#1F2420}
 h1,h2,h3,h4{font-family:"Lexend","Readex Pro",Tahoma,sans-serif;font-weight:500}
 a{color:var(--plum)}
 .top{background:var(--pink);color:var(--plum-ink);position:sticky;top:0;z-index:5}
@@ -51,16 +59,16 @@ a{color:var(--plum)}
 .menu{position:relative}
 .menu summary{list-style:none;cursor:pointer;border:1.5px solid var(--plum-ink);border-radius:6px;width:40px;height:36px;display:grid;place-items:center;color:var(--plum-ink);font-size:1.2rem}
 .menu summary::-webkit-details-marker{display:none}
-.menu nav{position:absolute;inset-inline-end:0;top:46px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(84,27,72,.18);padding:10px;display:flex;flex-direction:column;min-width:230px}
+.menu nav{position:absolute;inset-inline-end:0;top:46px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(44,61,39,.18);padding:10px;display:flex;flex-direction:column;min-width:230px}
 .menu nav a{color:var(--plum-ink);text-decoration:none;padding:9px 12px;border-radius:8px}
 .menu nav a:hover,.menu nav a[aria-current="page"]{background:var(--blush)}
 .deskNav{display:none;gap:18px;white-space:nowrap;font-size:.9rem}
 .deskNav a{color:var(--plum-ink);text-decoration:none;font-weight:500}
 @media (min-width:1180px){.deskNav{display:flex}.menu{display:none}}
 .top .logo{flex:0 0 auto}
-.phero{position:relative;min-height:440px;background:#cfc7cc center/cover no-repeat;display:flex;align-items:flex-end}
+.phero{position:relative;min-height:440px;background:#d8d3c4 center/cover no-repeat;display:flex;align-items:flex-end}
 .phero>.slot{position:absolute;inset:0;align-items:flex-start;padding-top:40px;border-radius:0;border:0;aspect-ratio:auto!important;height:100%}
-.phero .panel{position:relative;width:100%;background:rgba(224,157,210,.84);border-start-start-radius:0;border-start-end-radius:40px;color:#fff;padding:26px max(18px,calc((100% - 1040px)/2)) 30px}
+.phero .panel{position:relative;width:100%;background:rgba(79,107,69,.88);border-start-start-radius:0;border-start-end-radius:40px;color:#fff;padding:26px max(18px,calc((100% - 1040px)/2)) 30px}
 .phero .panel small{font-size:.9rem}
 .phero h1{font-size:clamp(1.8rem,5.5vw,2.8rem);color:#fff;margin:8px 0 10px;max-width:22ch}
 .phero p{max-width:40em}
@@ -71,6 +79,7 @@ a{color:var(--plum)}
 .tile h3{font-size:1.5rem}
 .tile .arc{width:100%;border-radius:999px 999px 0 0;overflow:hidden;margin-top:12px;aspect-ratio:16/7}
 .tile .arc .ph{height:100%;border-radius:0;border:0}
+.tile .arc img[src*="tile-codes"]{object-position:center 62%}.tile .arc img[src*="tile-guides"]{object-position:center 38%}.tile .arc img[src*="parcels"]{object-position:center 30%}
 .intro{padding-block:34px 4px;text-align:center}
 .intro h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
 .who{display:grid;grid-template-columns:1fr;gap:26px;padding-block:40px}
@@ -81,46 +90,48 @@ a{color:var(--plum)}
 .who small{font-size:.9rem}
 .who h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:8px 0 12px}
 @media (min-width:860px){.who{grid-template-columns:1fr 1.2fr;align-items:center}.band .wrap{display:grid;grid-template-columns:repeat(3,1fr)}}
-.news{position:relative;background:#bdb3b8 center/cover;padding:80px 18px 50px}
+.news{position:relative;background:#cbc5b2 center/cover;padding:80px 18px 50px}
 .news>.slot{position:absolute;inset:0;align-items:flex-start;padding-top:30px;border-radius:0;border:0;aspect-ratio:auto!important;height:100%}
-.news .over{position:absolute;inset:auto 0 0 0;top:90px;background:rgba(224,157,210,.77);border-start-end-radius:40px}
-.news .box{position:relative;max-width:380px;margin-inline:auto;background:rgba(241,208,234,.95);padding:22px;display:flex;flex-direction:column;gap:12px}
+.news .over{position:absolute;inset:auto 0 0 0;top:90px;background:rgba(79,107,69,.82);border-start-end-radius:40px}
+.news .box{position:relative;max-width:380px;margin-inline:auto;background:rgba(246,241,230,.96);padding:22px;display:flex;flex-direction:column;gap:12px}
 .news .box h2{font-size:1.6rem}
 .news .box .pill{text-align:center}
 .foot2{background:var(--pink);color:var(--plum-ink);text-align:center}
 .foot2 .wrap{display:flex;flex-direction:column;gap:6px;padding-block:24px}
 .foot2 a{color:var(--plum);text-decoration:none}
-.foot2 .aff{background:#fff;color:#1F1A1E;padding:16px;font-size:.92rem}
+.foot2 .aff{background:#fff;color:#1F2420;padding:16px;font-size:.92rem}
 .ph{display:block;width:100%;object-fit:cover}
-.slot{background:repeating-linear-gradient(135deg,#F7E4F2 0 14px,#F1D0EA 14px 28px);color:var(--plum);display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--plum);border-radius:18px;padding:10px;font-weight:600;font-size:.9rem}
-.page{background:#FDF6FB}
+.slot{background:repeating-linear-gradient(135deg,#F6F1E6 0 14px,#F1D0EA 14px 28px);color:var(--plum);display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--plum);border-radius:18px;padding:10px;font-weight:600;font-size:.9rem}
+.page{background:#FBF8F1}
+.phero .pill,.news .pill[href*=instagram]{background:var(--gold)!important;color:#2C2205!important}
+.band .tile h3,.band h2{color:var(--plum-ink)}
 .sheet{background:#fff;border-radius:0 0 22px 22px;padding:28px 0 40px}
 .sheet h1{font-family:"Lexend","Readex Pro",serif;color:var(--plum-ink);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.25}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum-ink);margin:22px 0 10px}
 .mchips{display:flex;flex-wrap:wrap;gap:10px}
-.mchip{font:inherit;font-size:.95rem;background:#fff;border:1.5px solid var(--blush);color:#1F1A1E;border-radius:999px;padding:6px 16px;cursor:pointer}
+.mchip{font:inherit;font-size:.95rem;background:#fff;border:1.5px solid var(--blush);color:#1F2420;border-radius:999px;padding:6px 16px;cursor:pointer}
 .mchip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
 .subchips{display:flex;flex-wrap:wrap;gap:10px;border-top:1.5px dashed var(--blush);margin-top:14px;padding-top:14px}
 .subchips[hidden]{display:none}
-.subchips a{border:1.5px solid var(--blush);border-radius:999px;padding:6px 16px;text-decoration:none;color:#1F1A1E;font-size:.92rem}
-.lists{background:#F7E4F2;border-radius:20px;padding:20px;margin-top:26px}
+.subchips a{border:1.5px solid var(--blush);border-radius:999px;padding:6px 16px;text-decoration:none;color:#1F2420;font-size:.92rem}
+.lists{background:#F6F1E6;border-radius:20px;padding:20px;margin-top:26px}
 .lists h2{font-family:"Lexend","Readex Pro",serif;color:var(--plum-ink);font-size:1.35rem}
-.lists p{font-size:.9rem;color:#5B5058}
+.lists p{font-size:.9rem;color:#5A5F55}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
 .lgrid a{background:var(--blush);border-radius:14px;padding:14px;text-decoration:none;color:var(--plum-ink);display:flex;flex-direction:column;gap:14px;font-weight:600}
 .lgrid a small{font-weight:400;font-size:.78rem}
 .lgrid a[hidden]{display:none}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
-.coupon{background:#fff;box-shadow:0 2px 14px rgba(84,27,72,.1);display:flex;flex-direction:column;gap:10px;padding:0 0 18px;overflow:hidden}
+.coupon{background:#fff;box-shadow:0 2px 14px rgba(44,61,39,.1);display:flex;flex-direction:column;gap:10px;padding:0 0 18px;overflow:hidden}
 .coupon .art{position:relative;aspect-ratio:16/10;background:var(--blush);display:grid;place-items:center;color:var(--plum);font-family:"Lexend","Readex Pro",sans-serif;font-size:1.4rem;font-weight:600}
-.coupon .badge{position:absolute;top:14px;inset-inline-start:14px;background:#6EE7B7;color:#0b3b2a;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:4px}
+.coupon .badge{position:absolute;top:14px;inset-inline-start:14px;background:#C9A44C;color:#2C2205;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:4px}
 .coupon h3,.coupon p,.coupon details,.coupon .code,.coupon .pill{margin-inline:18px}
 .coupon h3{font-size:1.1rem}
 .coupon p{font-size:.92rem;color:#3a3a3a}
 .coupon .code{border:2px dashed #E9C46A;background:#FFF3C4;text-align:center;font-weight:700;letter-spacing:.06em;padding:4px}
 .coupon .pill{text-align:center;text-transform:uppercase;font-size:.82rem}
 .glist{display:flex;flex-direction:column;gap:22px;margin-top:22px}
-.gcard{background:#fff;box-shadow:0 2px 14px rgba(84,27,72,.1);padding:20px;display:flex;flex-direction:column;gap:12px}
+.gcard{background:#fff;box-shadow:0 2px 14px rgba(44,61,39,.1);padding:20px;display:flex;flex-direction:column;gap:12px}
 .gcard h3{font-size:1.15rem}
 .gcard p{font-size:.92rem}
 .gcard .pill{align-self:flex-start}
@@ -192,7 +203,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <p>عايزة تعرفي مين اللي بيجيب لك العروض دي، وتقدري تثقي في الترشيحات ولا لأ؟ اقري حكايتي، وليه عملت حاجات ماما رينا، وإني ماما زيك بالظبط.</p>
 <p style="margin-top:16px"><a class="pill" href="about.html">اقري أكتر</a></p></div>
 </section>
-<section class="news" style="background:var(--blush)"><div class="box"><h2>ما يفوتكيش أي Deal!</h2><p>الـ Deals كل يوم على الـ WhatsApp Channel وعلى Instagram.</p>
+<section class="news" style="{bg('06')};background-position:center 60%"><div class="box"><h2>ما يفوتكيش أي Deal!</h2><p>الـ Deals كل يوم على الـ WhatsApp Channel وعلى Instagram.</p>
 <a class="pill" href="{IG}" rel="noopener" target="_blank">Follow على Instagram</a>
 <a class="pill" href="{WA}" rel="noopener" target="_blank" style="background:#fff;color:var(--plum)!important">Join WhatsApp Channel</a></div>
 </section>"""
@@ -254,7 +265,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     MH = [
      dict(file="hospital-bag.html", en="Hospital Bag", title="Hospital Bag: شنطة الولادة كاملة",
           ex="القايمة اللي محتاجاها ليكي وللبيبي، من غير زيادات.",
-          lead="جهّزي الشنطة من الأسبوع 34 تقريبًا. القايمة دي متقسمة: ليكي، للبيبي، وورق المستشفى.",
+          lead="جهّزي الشنطة من الأسبوع 34 تقريبًا. دي الحاجات اللي بجد هتحتاجيها ليكي وللبيبي.",
           items=[("قميص نوم بزراير للرضاعة", "nursing nightgown", "قفل من قدام يسهّل الرضاعة في المستشفى"), ("Nursing bra", "nursing bra", "مريح ومن غير سلك"),
                  ("فوط ما بعد الولادة", "maternity pads", "خدي كمية كفاية لأول يومين"), ("شبشب وشراب", "women slippers", "أرضيات المستشفى ساقعة"),
                  ("لبس خروج للمولود", "newborn outfit", "مقاس Newborn و0-3 شهور"), ("Newborn diapers ومناديل", "newborn diapers", "باكو صغير يكفي"),
@@ -311,16 +322,16 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
         body = (f'<main><article class="wrap narrow article">'
                 f'<p class="crumb"><a href="index.html">Home</a> ‹ <a href="guides.html">Must Haves</a> ‹ {g["en"]}</p>'
                 f'<h1>{g["title"]}</h1><p class="meta">آخر تحديث: {UPDATED} · ماما رينا</p>'
-                f'{slot("09", "2/3")}'
+                f'{gimg(g, "4/5")}'
                 f'<p class="lead">{g["lead"]}</p>{note}'
                 f'<h2>الـ Must Haves بتوعي</h2>{boxes}'
-                f'<h2>الخلاصة</h2><div class="sum"><h2>نصايح ماما رينا</h2><ul>{tips}</ul></div>'
+                f'<div class="sum"><h2>نصايح ماما رينا</h2><ul>{tips}</ul></div>'
                 f'<div class="pinit"><h2>اعملي Pin للمقال ده</h2><p>عشان ماما تانية تلاقيه.</p><a class="pill" href="{pin}" rel="noopener" target="_blank">Pin on Pinterest</a></div>'
                 f'<p class="meta">الاختيارات مبنية على استخدامنا وعلى المواصفات وتقييمات المشترين. راجعي السعر والتوافر وقت الشراء.</p>'
                 f'</article></main>')
         page(g["file"], f'{g["title"]} | {BRAND}', g["ex"], body)
 
-    gcards = "".join(f'<article class="gcard">{slot("09", "4/3")}<h3>{g["title"]}</h3><p>{g["ex"]}</p><a class="pill" href="{g["file"]}">اقري أكتر</a></article>' for g in MH)
+    gcards = "".join(f'<article class="gcard">{gimg(g, "4/3")}<h3>{g["title"]}</h3><p>{g["ex"]}</p><a class="pill" href="{g["file"]}">اقري أكتر</a></article>' for g in MH)
     old = "".join(f'<li><a href="{f}">{t}</a></li>' for f, t in OLD_GUIDES)
     guides = phero("Mama Must Haves / Shopping Guides", "حاجات لازم كل ماما تعرفها", n="01") + f"""<main class="wrap">
 <div class="glist">{gcards}</div>
@@ -342,7 +353,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <p>في دهب أقرب مول كبير على بُعد ساعات، فأغلب حاجات البيبي بنطلبها أونلاين. عشان كده بقيت أدقق في كل طلب: المقاس، الخامة، التقييمات، والتوصيل.</p>
 {slot("08", "16/9")}
 <h2>مهمتي وقيمي</h2>
-<h3>مهمتي</h3><p>إن كل ماما في مصر تلاقي الحاجة الصح من أول مرة، من غير ما تضيّع وقت وفلوس.</p>
+<h3>مهمتي</h3><p>إن كل ماما في مصر والخليج تلاقي الحاجة الصح من أول مرة، من غير ما تضيّع وقت وفلوس.</p>
 <h3>قيمي</h3><ul><li>بقول بوضوح لو جرّبت حاجة بنفسي ولا لأ</li><li>من غير Mom-shaming، كل ماما بتعمل اللي يناسب بيتها</li><li>مفيش أسعار مضروبة: السعر الحقيقي دايمًا على Amazon.eg</li></ul>
 <h2>الموقع بيكسب إزاي</h2>
 <p>من روابط Amazon.eg. لو اشتريتي من لينك عندي، ممكن آخد عمولة صغيرة، والسعر عليكي زي ما هو. التفاصيل في <a href="disclosure.html">الإفصاح عن العمولة</a>.</p>
