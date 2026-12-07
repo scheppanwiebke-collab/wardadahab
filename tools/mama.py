@@ -191,8 +191,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <p>عايزة تعرفي مين اللي بيجيب لك العروض دي، وتقدري تثقي في الترشيحات ولا لأ؟ اقري حكايتي، وليه عملت حاجات ماما رينا، وإني ماما زيك بالظبط.</p>
 <p style="margin-top:16px"><a class="pill" href="about.html">اقري أكتر</a></p></div>
 </section>
-<section class="news" style="{bg("06")}">{"" if SLOTS["06"][2] else slot("06")}<div class="over"></div>
-<div class="box"><h2>ما يفوتكيش أي Deal!</h2><p>تابعيني على Instagram، والـ WhatsApp Channel قريب.</p>
+<section class="news" style="background:var(--blush)"><div class="box"><h2>ما يفوتكيش أي Deal!</h2><p>الـ Deals كل يوم على Instagram، والـ WhatsApp Channel قريب.</p>
 <a class="pill" href="{IG}" rel="noopener" target="_blank">Follow على Instagram</a>
 <a class="pill" href="whatsapp.html" style="background:#fff;color:var(--plum)!important">WhatsApp Channel (قريب)</a></div>
 </section>"""
@@ -201,8 +200,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 
     # ------------------------------------------------------------ deals
     CATS = [("pregnancy", "Pregnancy"), ("baby", "Baby"), ("toddler", "Toddler"), ("kids", "Kids 3+"),
-            ("gifts", "Gifts"), ("ramadan", "Ramadan & Eid"), ("toys", "Toys"), ("home", "Kitchen & Home"),
-            ("beauty", "Beauty"), ("fashion", "Fashion"), ("health", "Health")]
+            ("mama", "Mama Life"), ("gifts", "Gifts"), ("ramadan", "Ramadan & Eid")]
     LISTS = [
      ("pregnancy", "Pregnancy pillow", "pregnancy pillow"), ("pregnancy", "Maternity wear", "maternity dress"),
      ("pregnancy", "Hospital bag", "hospital bag maternity"), ("pregnancy", "Stretch mark care", "stretch marks cream pregnancy"),
@@ -214,10 +212,9 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
      ("kids", "Nursery start", "kids backpack"), ("kids", "Lunch boxes", "kids bento lunch box"),
      ("gifts", "Baby shower gifts", "baby gift set newborn"), ("gifts", "Toddler gifts", "toddler gift"),
      ("gifts", "Mama gifts", "gift for mom"), ("ramadan", "Ramadan decor", "ramadan decoration"),
-     ("ramadan", "Eid outfits kids", "kids eid dress"), ("toys", "Building blocks", "building blocks kids"),
-     ("toys", "Bath toys", "baby bath toys"), ("home", "Baby organizers", "baby organizer storage"),
-     ("home", "Kids kitchen helpers", "kids kitchen tools"), ("beauty", "Mama self care", "skin care set women"),
-     ("fashion", "Mama & me", "mother daughter matching"), ("health", "Thermometers", "digital thermometer baby"),
+     ("ramadan", "Eid outfits kids", "kids eid dress"), ("toddler", "Bath toys", "baby bath toys"),
+     ("mama", "Diaper bag", "diaper bag backpack"), ("mama", "Baby organizers", "baby organizer storage"),
+     ("mama", "Mama self care", "skin care set women"), ("baby", "Thermometers", "digital thermometer baby"),
     ]
     chips = "".join(f'<button type="button" class="mchip" data-v="{k}" aria-pressed="false" dir="ltr">{t}</button>' for k, t in CATS)
     subs = "".join(f'<div class="subchips" data-v="{k}" hidden>' +
@@ -238,7 +235,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     COUP = [
      ("Coupon", "Coupons على صفحة المنتج", "دوري على مربع Coupon تحت السعر على Amazon.eg. دوسي Apply قبل ما تضيفي المنتج للعربة.", "الخصم بيتخصم أوتوماتيك في الـ Checkout. مش محتاجة كود.", "NO CODE", DEALS, "للعروض"),
      ("Deal", "Lightning Deals", "عروض لوقت قصير وكمية محدودة.", "لو لقيتي حاجة من القايمة بتاعتك في الـ Lightning Deals، متستنيش كتير لأن الكمية بتخلص.", "NO CODE", DEALS, "للعروض"),
-     ("Sale", "مواسم التخفيضات", "أكبر التخفيضات بتيجي في White Friday وقبل رمضان وقبل العيد.", "هفكّرك على Instagram قبل كل موسم، مع قايمة باللي يستاهل.", "SOON", IG, "Follow"),
+     ("Sale", "مواسم التخفيضات", "أكبر التخفيضات بتيجي في White Friday وقبل رمضان وقبل العيد، في مصر والخليج.", "هفكّرك على Instagram قبل كل موسم، مع قايمة باللي يستاهل.", "SOON", IG, "Follow"),
      ("قريب", "أكواد من البراندات", "بتكلم مع براندات للأم والبيبي في مصر.", "أول ما يبقى فيه كود، هيبقى هنا بالكود والرابط.", "SOON", None, ""),
     ]
     cards = ""
@@ -247,7 +244,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
         cards += (f'<article class="coupon"><div class="art"><span class="badge">{badge}</span><span dir="ltr">Amazon.eg</span></div>'
                   f'<h3>{title}</h3><p>{short}</p><details><summary>اعرفي أكتر</summary><p>{more}</p></details>'
                   f'<div class="code" dir="ltr">{code}</div>{b}</article>')
-    codes = phero("خصومات للماما", "Discount Codes حصرية", n="11") + f"""<main class="wrap">
+    codes = phero("خصومات للماما", "Discount Codes حصرية", n="01") + f"""<main class="wrap">
 <p style="margin-top:24px">هنا هتلاقي قريب أكواد لمواقع ومنتجات حلوة. ودي لسه البداية!</p>
 <div class="cgrid">{cards}</div>{note}</main>"""
     page("codes.html", f"Discount Codes | {BRAND}", "إزاي توفّري على Amazon.eg: Coupons وLightning Deals ومواسم التخفيضات.", codes)
@@ -324,13 +321,13 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 
     gcards = "".join(f'<article class="gcard">{slot("09", "4/3")}<h3>{g["title"]}</h3><p>{g["ex"]}</p><a class="pill" href="{g["file"]}">اقري أكتر</a></article>' for g in MH)
     old = "".join(f'<li><a href="{f}">{t}</a></li>' for f, t in OLD_GUIDES)
-    guides = phero("Mama Must Haves / Shopping Guides", "حاجات لازم كل ماما تعرفها", n="11") + f"""<main class="wrap">
+    guides = phero("Mama Must Haves / Shopping Guides", "حاجات لازم كل ماما تعرفها", n="01") + f"""<main class="wrap">
 <div class="glist">{gcards}</div>
 <section class="from"><h2>أدلة تانية للبيت والسفر</h2><ul>{old}</ul></section></main>"""
     page("guides.html", f"Must Haves | {BRAND}", "قوايم Must Haves للأم والبيبي: شنطة الولادة، العناية، أول أكل، الحضانة، السفر، الحمام.", guides)
 
     # ------------------------------------------------------------ whatsapp
-    wa = phero("WhatsApp Channel", "الـ Deals على WhatsApp، قريب", n="11") + f"""<main class="wrap narrow">
+    wa = phero("WhatsApp Channel", "الـ Deals على WhatsApp، قريب", n="01") + f"""<main class="wrap narrow">
 <p style="margin-top:24px">هنا هتوصلك الـ Deals أول بأول، من غير جروبات ومن غير رسايل كتير. الكانال لسه بيتجهز.</p>
 <p style="margin-top:16px"><a class="pill" href="{IG}" rel="noopener" target="_blank">لحد ما يجهز: Follow على Instagram</a></p></main>"""
     page("whatsapp.html", f"WhatsApp Channel | {BRAND}", "WhatsApp Channel حاجات ماما رينا: قريب.", wa)
