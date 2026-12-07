@@ -12,6 +12,7 @@ def pic(f):
         return f'<img class="art photo" src="{src}" alt="{alt}" loading="lazy">'
     return ART[f]
 from tools import TOOLS, CSS as TOOL_CSS, JS as TOOL_JS
+import mama
 PAGES = []
 
 BRAND = "حاجات ماما رينا"
@@ -25,7 +26,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 BASE = "https://hagatmamarena.circway.com/"
 ICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B47'/%3E%3Ccircle cx='32' cy='34' r='16' fill='%23D9A22B'/%3E%3C/svg%3E"
 
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">'
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">'
 
 CSS = """
 /* Layout: one calm reading column on a sea-white ground; a deep Red Sea band with a gold sun carries the brand */
@@ -115,7 +116,7 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 NAV = [("index.html", "الرئيسية"), ("index.html#guides", "أدلة الشراء"), ("about.html", "عن الموقع"), ("contact.html", "تواصل معانا")]
 FOOT = [("about.html", "عن الموقع"), ("disclosure.html", "الإفصاح عن العمولة"), ("privacy.html", "سياسة الخصوصية"), ("contact.html", "تواصل معانا")]
 
-DISCLOSURE_SHORT = 'بعض الروابط في الموقع روابط تسويق بالعمولة لأمازون مصر. لو اشتريت من خلالها ممكن ناخد عمولة صغيرة من غير ما السعر يزيد عليك. <a href="disclosure.html">التفاصيل هنا</a>.'
+DISCLOSURE_SHORT = 'بعض اللينكات هنا لينكات عمولة من Amazon. لو اشتريتي من خلالها ممكن آخد عمولة صغيرة، من غير ما السعر يزيد عليكي. <a href="disclosure.html">التفاصيل هنا</a>.'
 
 
 def header(cur):
@@ -153,8 +154,8 @@ def page(fname, title, desc, body):
             f'<meta name="p:domain_verify" content="a66c9a9bd515650bdc7a27c9345fa2a5">\n'
             f'<link rel="icon" href="{ICON}">\n<link rel="canonical" href="{BASE}{"" if fname=="index.html" else fname}">\n'
             f'<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n'
-            f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{FONTS}\n<style>{CSS}{TOOL_CSS}</style>\n')
-    inner = f'<div dir="rtl" lang="ar">{header(fname)}{body}{footer()}</div>{TOOL_JS}{AD_JS}'
+            f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{FONTS}\n<style>{CSS}{TOOL_CSS}{mama.MAMA_CSS}</style>\n')
+    inner = f'<div dir="rtl" lang="ar">{mama.header_html(fname)}{body}{mama.footer_html()}</div>{TOOL_JS}{AD_JS}'
     full = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             f'{head}</head>\n<body>\n{inner}\n</body>\n</html>\n')
@@ -412,7 +413,7 @@ for g in GUIDES:
         from urllib.parse import quote
         cta += f'<p><a href="{amz('https://www.amazon.eg/s?k=' + quote(g["q"]))}" rel="nofollow sponsored noopener" target="_blank">أو شوف كل الاختيارات المتاحة على أمازون مصر</a></p>'
     body = (f'<main><article class="wrap narrow article">'
-            f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="index.html#guides">أدلة الشراء</a> ‹ {g["tag"]}</p>'
+            f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="guides.html">حاجات لازم للماما</a> ‹ {g["tag"]}</p>'
             f'<h1>{g["title"]}</h1><p class="lead">{g["lead"]}</p>'
             f'<p class="meta">آخر تحديث: {UPDATED} · فريق {BRAND}</p>'
             f'<figure class="hero-art">{pic(g["file"])}</figure>'
@@ -423,105 +424,52 @@ for g in GUIDES:
             f'</article></main>')
     page(g["file"], f'{g["title"]} | {BRAND}', g["excerpt"], body)
 
-# ---------------------------------------------------------------- home
-cats = list(dict.fromkeys(g['tag'] for g in GUIDES))
-filters = '<button type="button" class="chip" data-v="all" aria-pressed="true">الكل</button>' + ''.join(f'<button type="button" class="chip" data-v="{c}" aria-pressed="false">{c}</button>' for c in cats)
-cards = "".join(
-    f'<a class="card" data-cat="{g["tag"]}" href="{g["file"]}"><span class="card-art">{pic(g["file"])}</span><span class="tag">{g["tag"]}</span><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="more">اقرا الدليل ←</span></a>'
-    for g in GUIDES)
-home = f"""
-<section class="hero"><div class="wrap">
-<span class="place">من دهب، جنوب سيناء</span>
-<h1>اشتري صح <span>من أول مرة</span></h1>
-<p>{BRAND} موقع مصري بيساعدك تختار قبل ما تدفع. أدلة شراء بالعامية، مكتوبة بهدوء ومن غير تهويل: تبص على إيه، تتجنب إيه، وإمتى الأرخص يكفي.</p>
-</div></section>
-<main class="wrap">
-<section id="guides">
-<div class="sec-head"><h2>أدلة الشراء</h2><p>كل دليل بيجاوب سؤال واحد: أختار إزاي؟</p></div>
-<div class="filters" role="group" aria-label="الأقسام">{filters}</div><div class="cards">{cards}</div>
-</section>
-<section>
-<div class="sec-head"><h2>بنكتب إزاي</h2><p>أربع قواعد ماشيين عليها في كل دليل.</p></div>
-<div class="how">
-<div><h3>المواصفات قبل الماركة</h3><p>بنشرح الأرقام المكتوبة على العلبة ومعناها في الاستخدام الفعلي، عشان تقارن بنفسك.</p></div>
-<div><h3>على قد السوق المصري</h3><p>ضمان محلي، قطع غيار، حِمل الكهربا، والحر. الحاجات اللي بتفرق هنا فعلًا.</p></div>
-<div><h3>من غير ادّعاء</h3><p>مش بنقول جرّبنا منتج إلا لو جرّبناه فعلًا. ولما رأينا مبني على المواصفات بس، بنقول كده.</p></div>
-<div><h3>العمولة مش بتغيّر الرأي</h3><p>ممكن ناخد عمولة لو اشتريت من رابط عندنا، والسعر عليك زي ما هو. ولو الأرخص يكفي، هنقولك.</p></div>
-</div>
-</section>
-<section class="from">
-<h2>ليه {BRAND}؟</h2>
-<p>زي ما الأم بتختار حاجات بيتها: بعناية، ومن غير ما تدفع في حاجة مالهاش لازمة. الموقع بيتكتب من دهب على البحر الأحمر، وده باين في المواضيع القريبة لقلبنا: الشمس، البحر، والصحرا. بس الأدلة لكل بيت في مصر، من المطبخ للموبايل.</p>
-<p><a href="about.html">اعرف أكتر عن الموقع</a></p>
-</section>
-</main>
-"""
-page("index.html", BRAND, f"{BRAND}: أدلة شراء بالعامية المصرية تساعدك تختار صح على أمازون مصر. المطبخ، الإلكترونيات، العناية الشخصية، والرحلات.", home)
+# ---------------------------------------------------------------- mama pages (home, deals, codes, guides, whatsapp, about)
+mama.build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, [(g["file"], g["title"]) for g in GUIDES])
 
 # ---------------------------------------------------------------- static pages
 def simple(fname, title, desc, inner):
     page(fname, f"{title} | {BRAND}", desc,
          f'<main><article class="wrap narrow article"><h1>{title}</h1>{inner}</article></main>')
 
-simple("about.html", "عن الموقع", f"مين ورا {BRAND} وبنكتب إزاي.", f"""
-<p class="lead">{BRAND} موقع مصري مستقل لأدلة الشراء. هدفنا بسيط: تشتري الحاجة المناسبة ليك من أول مرة.</p>
-<h2>إحنا فين</h2>
-<div class="about-photos"><figure><img src="img/wiebke.jpg" alt="ويبكه في مطعم سمك في دهب" loading="lazy"><figcaption>ويبكه، صاحبة الموقع، في مطعم سمك في دهب</figcaption></figure><figure><img src="img/dahab-cats.jpg" alt="قطط نايمة على سور مطعم على البحر في دهب" loading="lazy"><figcaption>جيراننا على الكورنيش في دهب</figcaption></figure></div>
-<p>الموقع بيتكتب من دهب في جنوب سيناء. مدينة صغيرة على البحر الأحمر، أقرب مول كبير منها على بُعد ساعات، فالشراء أونلاين عندنا مش رفاهية. ده اللي خلّانا ندقق في كل طلب قبل ما نطلبه، ومن هنا جت فكرة الموقع.</p>
-<h2>بنكتب عن إيه</h2>
-<ul><li>المطبخ والأجهزة المنزلية</li><li>الموبايلات وإكسسواراتها والإلكترونيات</li><li>العناية الشخصية والجمال</li><li>الرحلات، التخييم، والبحر</li></ul>
-<p>وهنضيف أقسام تانية مع الوقت.</p>
-<h2>بنكتب إزاي</h2>
-<ul>
-<li>بنبدأ من السؤال اللي الناس بتسأله فعلًا: أختار إزاي؟</li>
-<li>بنشرح المواصفات ومعناها في الاستخدام اليومي</li>
-<li>مش بنقول جرّبنا منتج إلا لو جرّبناه. ولما الرأي مبني على المواصفات وتجارب المشترين، بنوضّح ده</li>
-<li>بنراجع الأدلة ونحدّثها، وتاريخ آخر تحديث مكتوب على كل دليل</li>
-</ul>
-<h2>الموقع بيكسب إزاي</h2>
-<p>من روابط التسويق بالعمولة. لو اشتريت من رابط عندنا لأمازون مصر، ممكن ناخد عمولة صغيرة والسعر عليك مش بيتغير. التفاصيل في صفحة <a href="disclosure.html">الإفصاح عن العمولة</a>.</p>
-<h2>لمين الموقع</h2>
-<p>للكبار اللي بيشتروا لنفسهم ولبيوتهم. الموقع مش موجّه للأطفال تحت 13 سنة.</p>
-""")
-
-simple("disclosure.html", "الإفصاح عن العمولة", "إزاي الموقع بيكسب، وإيه علاقتنا بأمازون.", f"""
-<p class="lead">عايزينك تعرف بوضوح الموقع ده بيكسب إزاي.</p>
-<h2>روابط التسويق بالعمولة</h2>
-<p>{BRAND} بيشارك في برنامج أمازون للتسويق بالعمولة في مصر. بصفتنا شريك في البرنامج، بنكسب من عمليات الشراء المؤهلة. يعني لو دوست على رابط عندنا واشتريت من أمازون مصر، ممكن ناخد نسبة صغيرة من أمازون.</p>
-<h2>ده بيأثر عليك إزاي</h2>
-<ul><li>السعر اللي بتدفعه زي ما هو، مش بيزيد</li><li>مش بناخد فلوس من ماركات عشان نكتب عنها</li><li>العمولة مش بتحدد إحنا بنرشّح إيه. لو الاختيار الأرخص يكفي، بنقول كده</li></ul>
+simple("disclosure.html", "الإفصاح عن العمولة", "إزاي الموقع بيكسب، وإيه علاقتي بـ Amazon.", f"""
+<p class="lead">عايزاكي تعرفي بوضوح الموقع ده بيكسب إزاي.</p>
+<h2>لينكات Affiliate</h2>
+<p>{BRAND} مشترك في برنامج Amazon Associates. لو دوستي على لينك عندي واشتريتي من Amazon، ممكن آخد نسبة صغيرة من Amazon.</p>
+<h2>ده بيأثر عليكي إزاي</h2>
+<ul><li>السعر اللي بتدفعيه زي ما هو، مش بيزيد</li><li>مش باخد فلوس من براندات عشان أكتب عنها</li><li>العمولة مش بتحدد أنا برشّح إيه. لو الأرخص يكفي، بقول كده</li><li>على Instagram بكتب #إعلان على كل بوست فيه لينكات</li></ul>
 <h2>الأسعار والتوافر</h2>
-<p>الأسعار والعروض والتوافر على أمازون بتتغير في أي وقت. المرجع دايمًا هو صفحة المنتج على أمازون مصر وقت الشراء.</p>
-<h2>علاقتنا بأمازون</h2>
-<p>{BRAND} موقع مستقل. أمازون وشعارها علامات تجارية ملك شركة Amazon.com أو الشركات التابعة ليها. البيع والشحن والاسترجاع وخدمة العملاء مسؤولية أمازون والبائع، مش مسؤوليتنا.</p>
+<p>الأسعار والعروض والتوافر على Amazon بتتغير في أي وقت. المرجع دايمًا صفحة المنتج على Amazon وقت الشراء.</p>
+<h2>علاقتي بـ Amazon</h2>
+<p>{BRAND} موقع مستقل. Amazon وشعارها علامات تجارية ملك Amazon.com أو الشركات التابعة ليها. البيع والشحن والاسترجاع وخدمة العملاء مسؤولية Amazon والبائع.</p>
 <p class="meta">آخر تحديث: {UPDATED}</p>
 """)
 
-simple("privacy.html", "سياسة الخصوصية", "بنجمع إيه وما بنجمعش إيه.", f"""
+simple("privacy.html", "سياسة الخصوصية", "بجمع إيه ومش بجمع إيه.", f"""
 <p class="lead">باختصار: الموقع مش بيطلب منك أي بيانات شخصية.</p>
-<h2>اللي بنجمعه</h2>
-<p>مفيش تسجيل حسابات ولا نماذج ولا تعليقات على الموقع، فإحنا مش بنجمع اسمك ولا إيميلك ولا رقمك. شركة الاستضافة ممكن تسجّل بيانات تقنية عادية زي عنوان الـ IP ونوع المتصفح عشان الموقع يشتغل ويتأمّن.</p>
-<h2>الروابط الخارجية</h2>
-<p>لما تدوس على رابط لأمازون مصر بتنتقل لموقع أمازون، وهناك أمازون ممكن تستخدم ملفات تعريف الارتباط (كوكيز) عشان تعرف إن الزيارة جاية من عندنا. استخدامك لموقع أمازون بيخضع لسياسة الخصوصية بتاعتهم.</p>
+<h2>اللي بيتجمع</h2>
+<p>مفيش تسجيل حسابات ولا فورمز ولا تعليقات على الموقع، فأنا مش بجمع اسمك ولا إيميلك ولا رقمك. شركة الاستضافة ممكن تسجّل بيانات تقنية عادية زي عنوان الـ IP ونوع المتصفح عشان الموقع يشتغل ويتأمّن.</p>
+<h2>اللينكات الخارجية</h2>
+<p>لما تدوسي على لينك لـ Amazon أو WhatsApp أو Instagram بتنتقلي لموقعهم، وهناك بتسري سياسة الخصوصية بتاعتهم. Amazon ممكن تستخدم Cookies عشان تعرف إن الزيارة جاية من عندي.</p>
 <h2>الإعلانات</h2>
-<p>ممكن توصل للموقع من إعلان لينا على فيسبوك أو إنستجرام. رابط الإعلان بيبقى فيه اسم الحملة بس. لو دوست بعدها على رابط أمازون، بنبعت لأمازون علامة باسم الحملة عشان نعرف أنهي إعلان كان مفيد. مفيش كوكيز من عندنا، ومفيش بيكسل تتبّع، ومفيش أي بيانات شخصية عنك بتتخزن عندنا. فيسبوك وإنستجرام ليهم سياسة الخصوصية بتاعتهم.</p>
+<p>ممكن توصلي للموقع من إعلان على Facebook أو Instagram. لينك الإعلان فيه اسم الحملة بس. لو دوستي بعدها على لينك Amazon، بيتبعت لـ Amazon اسم الحملة عشان أعرف أنهي إعلان كان مفيد. مفيش Cookies من عندي، ولا Pixel، ولا بيانات شخصية بتتخزن.</p>
 <h2>الخطوط</h2>
-<p>الموقع بيحمّل الخطوط العربية من خدمة Google Fonts، وده معناه إن متصفحك بيتصل بسيرفرات جوجل عشان يجيب ملفات الخط.</p>
-<h2>الأطفال</h2>
-<p>الموقع مش موجّه للأطفال تحت 13 سنة، ومش بنجمع بيانات منهم عن قصد.</p>
+<p>الموقع بيحمّل الخطوط من Google Fonts، يعني المتصفح بيتصل بسيرفرات Google عشان يجيب ملفات الخط.</p>
 <h2>أسئلة</h2>
-<p>لو عندك سؤال عن الخصوصية، كلّمنا من صفحة <a href="contact.html">تواصل معانا</a>.</p>
+<p>لو عندك سؤال عن الخصوصية، كلّميني من صفحة <a href="contact.html">كلّميني</a>.</p>
 <p class="meta">آخر تحديث: {UPDATED}</p>
 """)
 
-simple("contact.html", "تواصل معانا", f"إزاي تكلّم فريق {BRAND}.", f"""
-<p class="lead">عندك سؤال عن دليل، أو لقيت معلومة محتاجة تصحيح، أو عايزنا نكتب عن منتج معيّن؟ يهمّنا نسمع منك.</p>
-<h2>إنستجرام</h2>
-<p>ابعت لنا رسالة على حسابنا: <a href="https://www.instagram.com/sinaidesert" rel="noopener" target="_blank" dir="ltr">@sinaidesert</a></p>
-<h2>بنرد إمتى</h2>
-<p>بنحاول نرد في خلال يومين لتلاتة. لو سؤالك عن طلب أو شحنة أو استرجاع، ده عند خدمة عملاء أمازون مصر مباشرة، لأن البيع والشحن من عندهم.</p>
-<h2>تصحيح المعلومات</h2>
-<p>لو شفت غلطة في أي دليل، قول لنا اسم الدليل والمعلومة، وهنراجعها ونعدّلها ونحدّث تاريخ الدليل.</p>
+simple("contact.html", "كلّميني", "إزاي تكلّمي ماما رينا.", f"""
+<p class="lead">عندك سؤال، أو عايزة قايمة لحاجة معيّنة؟ يهمّني أسمع منك.</p>
+<h2>Instagram</h2>
+<p>ابعتي لي رسالة على <a href="https://www.instagram.com/hagatmamarena" rel="noopener" target="_blank" dir="ltr">@hagatmamarena</a></p>
+<h2>WhatsApp Channel</h2>
+<p>الـ Deals أول بأول: <a href="{mama.WA}" rel="noopener" target="_blank">Join WhatsApp Channel</a></p>
+<h2>برد إمتى</h2>
+<p>بحاول أرد في خلال يومين لتلاتة. الطلبات والشحن والاسترجاع عند خدمة عملاء Amazon مباشرة، لأن البيع والشحن من عندهم.</p>
+<h2>لقيتي غلطة؟</h2>
+<p>قولي لي اسم الصفحة والمعلومة، وهراجعها وأصلّحها.</p>
 """)
 
 PAGES.append("404.html")
