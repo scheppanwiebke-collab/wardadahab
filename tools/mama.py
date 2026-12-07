@@ -201,6 +201,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <div class="circle">{slot("05a")}{slot("05b")}</div>
 <div><small>مين ورا حاجات ماما رينا</small><h2>ماما بتكبّر البيبي بتاعها على البحر الأحمر</h2>
 <p>أنا رينا، ماما عايشة في دهب على البحر الأحمر. هنا بشاركك الحاجات اللي بجد سهّلت حياتي مع البيبي، بكل صراحة وبكل حب.</p>
+<p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">Egypt is home now, and I learn from Egyptian mamas every day 🤍</span></p>
 <p style="margin-top:16px"><a class="pill" href="about.html">اقري أكتر</a></p></div>
 </section>
 <section class="news" style="{bg('06')};background-position:center 60%"><div class="box"><h2>ما يفوتكيش أي عرض!</h2><p>العروض كل يوم على قناة WhatsApp وعلى Instagram.</p>
@@ -232,16 +233,88 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     subs = "".join(f'<div class="subchips" data-v="{k}" hidden>' +
                    "".join(f'<a href="{s(q)}" {ext}>{t}</a>' for kk, t, q in LISTS if kk == k) + '</div>' for k, _ in CATS)
     tiles = "".join(f'<a data-v="{k}" href="{s(q)}" {ext}><span>{t}</span><small>القايمة كاملة على Amazon</small></a>' for k, t, q in LISTS)
-    deals = f"""<div class="page"><div class="sheet"><div class="wrap">
+    # product topics: real picks from the cart review 07.12. (ASINs checked on amazon.eg)
+    TOPICS = [
+     ("newborn", "البيبي من 0 لـ 6 شهور", "🍼", "حاجات بسيطة بتشغل البيبي وبتساعده يكتشف الدنيا.", [
+       ("B09K6NTX9L", "كروت أبيض وأسود للمولود، 30 كارت", "أول حاجة البيبي بيشوفها كويس. هدية حلوة للسبوع"),
+       ("B07XC6YCC5", "فرشة مية للعب على البطن", "بتخلّي وقت البطن لعب بدل عياط"),
+       ("B0B21ZM7LJ", "شخاليل شراب وأساور", "بتشجّعه يحرّك إيديه ورجليه"),
+       ("B0B2LTDFP8", "كور حسية، 6 كور", "ملمس مختلف لكل كورة، سهل يمسكها"),
+       ("B0BVVT73LP", "شخشيخة حلزونية للسرير والعربية", "بتتعلّق في أي مكان وبتسلّيه في المشاوير"),
+       ("B0BYNDL3SW", "عضّاضة شكل ريموت", "للتسنين، وبيحبها لأنها شبه ريموت بابا"),
+     ]),
+     ("crawl", "الحبو من 6 لـ 12 شهر", "🐛", "لعب بتتحرك وبتشجّعه يزحف ويحبي.", [
+       ("B092PY8R46", "كابوريا بتمشي وبتغني", "بتجري قدامه فيحبي وراها"),
+       ("B0CYYVZQ2S", "كورة Busy Ball", "كورة بتتدحرج وفيها أنشطة كتير"),
+       ("B08C56VWK9", "دودة بتحبي مع مزيكا", "بتتحرك ببطء، مناسبة لأول الحبو"),
+       ("B0H38XF44N", "أخطبوط بيرقص", "مزيكا ونور، بتشد انتباهه"),
+       ("B0FPD5YYJV", "واقي ركب للحبو", "مهم على السيراميك والبلاط"),
+     ]),
+     ("toys", "لعب من سنة لـ 3 سنين", "🧸", "لعب خشب وMontessori بتعيش معاه سنين.", [
+       ("B09DG9YK7G", "إكسيليفون خشب، 8 نغمات", "الأكثر مبيعًا، وصوته حلو"),
+       ("B07SVMZBSD", "InnyBin من Fat Brain Toys", "يدخّل ويطلّع الأشكال، بيعلّم التركيز"),
+       ("B0DSB1XND4", "قوس قزح خشب Montessori، 6 قطع", "لعبة وديكور في نفس الوقت"),
+       ("B094D42LRN", "لعبة فرز خشب Montessori", "الألوان والأشكال بطريقة بسيطة"),
+       ("B0BGM5X49V", "قوس مهارات Montessori 7 في 1", "أنشطة كتير في لعبة واحدة"),
+       ("B0CDH842K1", "مكعب أنشطة 6 في 1", "كل جنب فيه لعبة مختلفة"),
+       ("B0GPM93LJB", "عربيات بتمشي بالضغط، 4 عربيات", "يضغط عليها فتجري لوحدها"),
+       ("B0F9477CM7", "مكعب فرز الأشكال", "كلاسيكي ومفيد للإيد والعين"),
+     ]),
+     ("care", "الأكل والحمام", "🛁", "الحاجات اللي بتسهّل الأكل والحمام كل يوم.", [
+       ("B0DBQ82S37", "مريلة بأكمام، قطعتين", "الأكثر مبيعًا، بتحمي الهدوم كلها"),
+       ("B09Z33Q7YV", "منظف ببرونات وسكاتات", "مخصوص لحاجات البيبي"),
+       ("B09F9XTW8V", "بانيو Twistshake اللي بيتطبق", "ده اللي عندنا في دهب. بيتطبق ويتشال ورا الباب"),
+       ("B0041RRX6M", "كوبايات بط للحمام من Skip Hop", "بيملا ويفضّي، وبيحب الحمام أكتر"),
+       ("B0F4RTRWR3", "قرد لعبة للحمام", "بيرش مية، ضحك مضمون"),
+     ]),
+     ("travel", "السفر مع طفل", "✈️", "حاجات صغيرة بتشغله في الطيارة والعربية والمطعم.", [
+       ("B08YNLMZXZ", "كتاب تلوين بالمية مع قلم", "من غير ألوان ومن غير وساخة"),
+       ("B09TXBRWY2", "سبينر بيلزق، 3 قطع", "بيلزق على ترابيزة الأكل أو شباك الطيارة"),
+     ]),
+     ("clothes", "اللبس والأمان", "👕", "لبس مريح وحاجات أمان للبيت.", [
+       ("B0DHSF6J6Y", "بودي كم طويل، 3 قطع (12-18 شهر)", "قطن مريح، ماركة مصرية"),
+       ("B0DHSF7DP6", "بودي كم طويل ديناصور، 3 قطع (2-3 سنين)", "نفس الجودة بمقاس أكبر"),
+       ("B0C8J2XLCL", "طقم داخلي أبيض (4 سنين)", "قطن، للحضانة"),
+       ("B07F32Y7S4", "أقفال أمان للدواليب، 10 قطع", "أول ما يبدأ يحبي، دي لازم"),
+     ]),
+    ]
+    PCSS = """<style>
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.tgrid a{background:#fff;border:1.5px solid var(--blush);border-radius:16px;padding:16px;text-decoration:none;color:var(--plum-ink);display:flex;flex-direction:column;gap:6px;font-weight:600}
+.tgrid a b{font-size:1.8rem;line-height:1}.tgrid a small{font-weight:400;color:#5A5F55}
+.prow{direction:ltr;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 2px 14px rgba(44,61,39,.08)}
+.prow>div{direction:rtl}.prow .pimg{width:120px;height:120px;border-radius:12px;background:var(--blush);display:grid;place-items:center;font-size:2.6rem;overflow:hidden}
+.prow .pimg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.prow h3{font-size:1.05rem;margin:0 0 4px}.prow .hc{display:inline-block;background:#F6F1E6;border:1px solid var(--gold);color:var(--plum-ink);border-radius:999px;padding:2px 12px;font-size:.82rem;margin-bottom:10px}.prow p{margin:0 0 10px;font-size:.92rem;color:#5A5F55}
+@media(min-width:700px){.prow{grid-template-columns:160px 1fr}.prow .pimg{width:160px;height:160px}}
+</style>"""
+    PIMG = {}  # ASIN -> image URL from SiteStripe / Product Advertising API, once available
+    OWN = {"B09F9XTW8V"}  # things we own in Dahab; everything else came from Rena's own Amazon wishlist
+    def prow(asin, name, why, icon):
+        href = amz(f"https://www.amazon.eg/dp/{asin}")
+        img = f'<img src="{PIMG[asin]}" alt="{name}" loading="lazy">' if asin in PIMG else f'<span aria-hidden="true">{icon}</span>'
+        return (f'<article class="prow"><a class="pimg" href="{href}" {ext}>{img}</a>'
+                f'<div><h3>{name}</h3><p>{why}</p>'
+                f'<p class="hc"><span dir="ltr">Rena&#39;s honest check ✅</span> {"عندنا في البيت" if asin in OWN else "من الـ Wishlist بتاعتي"}</p><a class="pill" href="{href}" {ext}>شوفيه على Amazon ←</a></div></article>')
+    tgrid = "".join(f'<a href="deals-{k}.html"><b>{ic}</b>{t}<small>{len(items)} منتجات</small></a>' for k, t, ic, _, items in TOPICS)
+    for k, t, ic, intro, items in TOPICS:
+        body = (f'{PCSS}<div class="page"><div class="sheet"><div class="wrap narrow">'
+                f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="deals.html">عروض Amazon</a></p>'
+                f'<h1>{t}</h1><p>{intro} الأسعار بتتغير، فشوفي السعر على Amazon وقت الشراء.</p>'
+                + "".join(prow(a, n, w, ic) for a, n, w in items) +
+                f'<p style="margin-top:22px"><a href="deals.html">← كل المواضيع</a></p>{note}</div></div></div>')
+        page(f"deals-{k}.html", f"{t} | {BRAND}", intro, body)
+
+    deals = f"""{PCSS}<div class="page"><div class="sheet"><div class="wrap">
 <h1>أحسن عروض النهارده للماما</h1>
-<p>بختارها لك بنفسي كماما. الأسعار بتتغير، فشوفي السعر على Amazon وقت الشراء.</p>
-<p class="eyebrow">بتدوّري على إيه؟</p>
-<div class="mchips" role="group" aria-label="الفئات">{chips}</div>{subs}
+<p>بختارها لك بنفسي كماما. اختاري الموضوع وهتلاقي المنتجات اللي بنصح بيها.</p>
+<div class="tgrid">{tgrid}</div>
 <p style="margin-top:20px"><a class="pill" href="{DEALS}" {ext}>كل عروض النهارده على Amazon ←</a></p>
-<section class="lists"><h2>قوايمي على Amazon</h2><p>الاختيار كامل حسب الموضوع، على Amazon مباشرة.</p><div class="lgrid">{tiles}</div></section>
+<section class="lists"><h2>بتدوّري على حاجة تانية؟</h2><p>دوّري حسب الموضوع على Amazon مباشرة.</p>
+<div class="mchips" role="group" aria-label="الفئات">{chips}</div>{subs}<div class="lgrid">{tiles}</div></section>
 {note}
 </div></div></div>{MAMA_JS}"""
-    page("deals.html", f"عروض Amazon | {BRAND}", "عروض Amazon للحمل والبيبي والطفل الصغير والماما، مترتبة حسب الفئة.", deals)
+    page("deals.html", f"عروض Amazon | {BRAND}", "عروض Amazon للحمل والبيبي والطفل الصغير والماما، مترتبة حسب الموضوع.", deals)
 
     # ------------------------------------------------------------ codes
     COUP = [
@@ -350,6 +423,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <h2>أهلًا، أنا رينا</h2>
 <p>أنا ماما، وبكبّر ابني الصغير في دهب على البحر الأحمر. اتربيت في ألمانيا، وجبت معايا من هناك حاجة مهمة: الصراحة. أي حاجة برشّحها لك، جرّبتها بنفسي أو دوّرت عليها كويس، ورأيي فيها بقوله زي ما هو.</p>
 <p>ليه دهب؟ عشان بحب الدفا والشمس، وبحب الناس هنا وطيبتهم، وبحب الثقافة والحياة الهادية جنب البحر. هنا حسّيت إني في بيتي.</p>
+<p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">Egypt is home now, and I learn from Egyptian mamas every day 🤍</span></p>
 <p>وعشان أغلب حاجات البيبي هنا بنطلبها أونلاين، بقيت بدوّر وأقارن كتير. فقلت ليه ما أشاركش ده معاكي؟ عشان كده عملت حاجات ماما رينا: مكان صغير مليان حاجات بحبها، لكل ماما في مصر والخليج.</p>
 {slot("08", "16/9")}
 <h2>مهمتي وقيمي</h2>
