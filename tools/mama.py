@@ -73,6 +73,7 @@ a{color:var(--plum)}
 .phero h1{font-size:clamp(1.8rem,5.5vw,2.8rem);color:#fff;margin:8px 0 10px;max-width:22ch}
 .phero p{max-width:40em}
 .phero .pill{margin-top:18px}
+@media(min-width:900px){.phero{min-height:640px}.phero .panel{width:58%;padding:40px 48px 44px;margin-bottom:0}}
 .band{background:var(--pink);padding-block:28px}
 .band .wrap{display:flex;flex-direction:column;gap:26px}
 .tile{background:#fff;border-radius:22px;text-align:center;padding:26px 22px 0;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden}
@@ -89,7 +90,7 @@ a{color:var(--plum)}
 .circle .ph:last-child{border-radius:0 999px 999px 0}
 .who small{font-size:.9rem}
 .who h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:8px 0 12px}
-@media (min-width:860px){.who{grid-template-columns:1fr 1.2fr;align-items:center}.band .wrap{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media (min-width:860px){.who{grid-template-columns:1fr 1.2fr;align-items:center}.band .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center}}
 .news{position:relative;background:#cbc5b2 center/cover;padding:80px 18px 50px}
 .news>.slot{position:absolute;inset:0;align-items:flex-start;padding-top:30px;border-radius:0;border:0;aspect-ratio:auto!important;height:100%}
 .news .over{position:absolute;inset:auto 0 0 0;top:90px;background:rgba(79,107,69,.82);border-start-end-radius:40px}
@@ -152,17 +153,17 @@ document.querySelectorAll('.lgrid a').forEach(function(a){a.hidden=v!=='all'&&a.
 
 
 def header_html(cur):
-    items = [("index.html", "Home"), ("deals.html", "Amazon Deals"), ("codes.html", "Discount Codes"),
-             ("guides.html", "Must Haves / Shopping Guides"), ("whatsapp.html", "WhatsApp Channel"), (IG, "Instagram"), (PIN, "Pinterest")]
+    items = [("index.html", "الرئيسية"), ("deals.html", "عروض Amazon"),
+             ("guides.html", "حاجات لازم للماما"), ("whatsapp.html", "قناة WhatsApp"), (IG, "Instagram"), (PIN, "Pinterest")]
     def a(h, t):
         ext = ' rel="noopener" target="_blank"' if h.startswith("http") else ""
         cur_attr = ' aria-current="page"' if h == cur else ""
-        return f'<a href="{h}"{ext}{cur_attr} dir="ltr">{t}</a>'
+        return f'<a href="{h}"{ext}{cur_attr}>{t}</a>'
     links = "".join(a(h, t) for h, t in items)
     return (f'<header class="top"><div class="wrap">'
             f'<a class="logo" href="index.html"><b>حاجات ماما رينا</b><small dir="ltr">HAGAT MAMA RENA</small></a>'
             f'<nav class="deskNav" aria-label="القائمة">{links}</nav>'
-            f'<a class="pill" href="deals.html">Amazon Deals</a>'
+            f'<a class="pill" href="deals.html">عروض Amazon</a>'
             f'<details class="menu"><summary aria-label="القائمة">☰</summary><nav>{links}</nav></details>'
             f'</div></header>')
 
@@ -188,14 +189,13 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     note = f'<p class="note">{DISCLOSURE_SHORT}</p>'
 
     # ------------------------------------------------------------ home
-    home = phero("Mama finds من Amazon مصر", "Deals للبيبي والـ Toddler والماما",
+    home = phero("لقطات ماما من Amazon", "عروض للبيبي والطفل الصغير والماما",
                  "بدوّر بنفسي كماما عشانك، عشان تلاقي أحسن العروض وتعرفي إيه اللي بجد يستاهل تشتريه.",
-                 '<a class="pill" href="deals.html">شوفي الـ Amazon Deals ←</a>') + f"""
-<div class="intro wrap"><h2>أحسن Deals ونصايح وخصومات للماما</h2></div>
+                 '<a class="pill" href="deals.html">شوفي العروض ←</a>') + f"""
+<div class="intro wrap"><h2>أحسن العروض والنصايح للماما</h2></div>
 <section class="band"><div class="wrap">
-<div class="tile"><h3>Amazon Deals</h3><p>هنا هتلاقي أحسن عروض Amazon.eg للماما، عشان ما يفوتكيش أي عرض.</p><a class="pill" href="deals.html">شوفي العروض</a><div class="arc">{slot("02")}</div></div>
-<div class="tile"><h3>Discount Codes</h3><p>Coupons وأكواد خصم، عشان توفّري زيادة.</p><a class="pill" href="codes.html">شوفي الأكواد</a><div class="arc">{slot("03")}</div></div>
-<div class="tile"><h3>Shopping Guides</h3><p>الماما محتاجة إيه بجد؟ هنا الـ Must Haves بتوعي.</p><a class="pill" href="guides.html">اتفرّجي على الأفكار</a><div class="arc">{slot("04")}</div></div>
+<div class="tile"><h3>عروض Amazon</h3><p>هنا هتلاقي أحسن عروض Amazon للماما، عشان ما يفوتكيش أي عرض.</p><a class="pill" href="deals.html">شوفي العروض</a><div class="arc">{slot("02")}</div></div>
+<div class="tile"><h3>حاجات لازم للماما</h3><p>الماما محتاجة إيه بجد؟ هنا القوايم اللي جرّبتها.</p><a class="pill" href="guides.html">اتفرّجي على الأفكار</a><div class="arc">{slot("04")}</div></div>
 </div></section>
 <section class="who wrap">
 <div class="circle">{slot("05a")}{slot("05b")}</div>
@@ -203,45 +203,45 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <p>أنا رينا، ماما عايشة في دهب على البحر الأحمر. هنا بشاركك الحاجات اللي بجد سهّلت حياتي مع البيبي، بكل صراحة وبكل حب.</p>
 <p style="margin-top:16px"><a class="pill" href="about.html">اقري أكتر</a></p></div>
 </section>
-<section class="news" style="{bg('06')};background-position:center 60%"><div class="box"><h2>ما يفوتكيش أي Deal!</h2><p>الـ Deals كل يوم على الـ WhatsApp Channel وعلى Instagram.</p>
-<a class="pill" href="{IG}" rel="noopener" target="_blank">Follow على Instagram</a>
-<a class="pill" href="{WA}" rel="noopener" target="_blank" style="background:#fff;color:var(--plum)!important">Join WhatsApp Channel</a></div>
+<section class="news" style="{bg('06')};background-position:center 60%"><div class="box"><h2>ما يفوتكيش أي عرض!</h2><p>العروض كل يوم على قناة WhatsApp وعلى Instagram.</p>
+<a class="pill" href="{IG}" rel="noopener" target="_blank">تابعيني على Instagram</a>
+<a class="pill" href="{WA}" rel="noopener" target="_blank" style="background:#fff;color:var(--plum)!important">ادخلي قناة WhatsApp</a></div>
 </section>"""
-    page("index.html", f"{BRAND} | Mama & Baby Deals من Amazon مصر",
-         f"{BRAND}: Deals وMust Haves للحمل والبيبي والـ Toddler على Amazon.eg، بالعامية المصرية.", home)
+    page("index.html", f"{BRAND} | عروض الماما والبيبي من Amazon",
+         f"{BRAND}: عروض وقوايم للحمل والبيبي والطفل الصغير على Amazon، بالعامية المصرية.", home)
 
     # ------------------------------------------------------------ deals
-    CATS = [("pregnancy", "Pregnancy"), ("baby", "Baby"), ("toddler", "Toddler"), ("kids", "Kids 3+"),
-            ("mama", "Mama Life"), ("gifts", "Gifts"), ("ramadan", "Ramadan & Eid")]
+    CATS = [("pregnancy", "الحمل"), ("baby", "البيبي"), ("toddler", "الطفل الصغير"), ("kids", "أطفال +3"),
+            ("mama", "حياة الماما"), ("gifts", "هدايا"), ("ramadan", "رمضان والعيد")]
     LISTS = [
-     ("pregnancy", "Pregnancy pillow", "pregnancy pillow"), ("pregnancy", "Maternity wear", "maternity dress"),
-     ("pregnancy", "Hospital bag", "hospital bag maternity"), ("pregnancy", "Stretch mark care", "stretch marks cream pregnancy"),
-     ("baby", "Newborn clothes", "newborn baby clothes set"), ("baby", "Nursing & feeding", "nursing pillow"),
-     ("baby", "Baby care kit", "baby grooming kit"), ("baby", "Bath time", "foldable baby bath"),
-     ("baby", "First foods", "baby silicone feeding set"), ("baby", "Teethers", "baby teether"),
-     ("toddler", "Snack cups", "toddler snack cup"), ("toddler", "Learning toys", "montessori toys toddler"),
-     ("toddler", "Travel with toddler", "toddler travel bag"), ("toddler", "Toddler shoes", "toddler shoes"),
-     ("kids", "Nursery start", "kids backpack"), ("kids", "Lunch boxes", "kids bento lunch box"),
-     ("gifts", "Baby shower gifts", "baby gift set newborn"), ("gifts", "Toddler gifts", "toddler gift"),
-     ("gifts", "Mama gifts", "gift for mom"), ("ramadan", "Ramadan decor", "ramadan decoration"),
-     ("ramadan", "Eid outfits kids", "kids eid dress"), ("toddler", "Bath toys", "baby bath toys"),
-     ("mama", "Diaper bag", "diaper bag backpack"), ("mama", "Baby organizers", "baby organizer storage"),
-     ("mama", "Mama self care", "skin care set women"), ("baby", "Thermometers", "digital thermometer baby"),
+     ("pregnancy", "مخدة حمل", "pregnancy pillow"), ("pregnancy", "لبس حمل", "maternity dress"),
+     ("pregnancy", "شنطة الولادة", "hospital bag maternity"), ("pregnancy", "كريمات علامات التمدد", "stretch marks cream pregnancy"),
+     ("baby", "لبس المولود", "newborn baby clothes set"), ("baby", "الرضاعة والأكل", "nursing pillow"),
+     ("baby", "عناية البيبي", "baby grooming kit"), ("baby", "وقت الحمام", "foldable baby bath"),
+     ("baby", "أول أكل", "baby silicone feeding set"), ("baby", "عضّاضات التسنين", "baby teether"),
+     ("toddler", "علب سناكس", "toddler snack cup"), ("toddler", "لعب تعليمية", "montessori toys toddler"),
+     ("toddler", "السفر مع طفل", "toddler travel bag"), ("toddler", "جزم أطفال", "toddler shoes"),
+     ("kids", "أول الحضانة", "kids backpack"), ("kids", "لانش بوكس", "kids bento lunch box"),
+     ("gifts", "هدايا السبوع", "baby gift set newborn"), ("gifts", "هدايا للأطفال", "toddler gift"),
+     ("gifts", "هدايا للماما", "gift for mom"), ("ramadan", "زينة رمضان", "ramadan decoration"),
+     ("ramadan", "لبس العيد للأطفال", "kids eid dress"), ("toddler", "لعب الحمام", "baby bath toys"),
+     ("mama", "شنطة البيبي", "diaper bag backpack"), ("mama", "منظّمات حاجات البيبي", "baby organizer storage"),
+     ("mama", "دلع الماما", "skin care set women"), ("baby", "ترمومترات", "digital thermometer baby"),
     ]
-    chips = "".join(f'<button type="button" class="mchip" data-v="{k}" aria-pressed="false" dir="ltr">{t}</button>' for k, t in CATS)
+    chips = "".join(f'<button type="button" class="mchip" data-v="{k}" aria-pressed="false">{t}</button>' for k, t in CATS)
     subs = "".join(f'<div class="subchips" data-v="{k}" hidden>' +
-                   "".join(f'<a href="{s(q)}" {ext} dir="ltr">{t}</a>' for kk, t, q in LISTS if kk == k) + '</div>' for k, _ in CATS)
-    tiles = "".join(f'<a data-v="{k}" href="{s(q)}" {ext}><span dir="ltr">{t}</span><small>القايمة كاملة على Amazon.eg</small></a>' for k, t, q in LISTS)
+                   "".join(f'<a href="{s(q)}" {ext}>{t}</a>' for kk, t, q in LISTS if kk == k) + '</div>' for k, _ in CATS)
+    tiles = "".join(f'<a data-v="{k}" href="{s(q)}" {ext}><span>{t}</span><small>القايمة كاملة على Amazon</small></a>' for k, t, q in LISTS)
     deals = f"""<div class="page"><div class="sheet"><div class="wrap">
-<h1>أحسن Deals النهارده للماما</h1>
-<p>بختارها لك بنفسي كماما. الأسعار بتتغير، فشوفي السعر على Amazon.eg وقت الشراء.</p>
+<h1>أحسن عروض النهارده للماما</h1>
+<p>بختارها لك بنفسي كماما. الأسعار بتتغير، فشوفي السعر على Amazon وقت الشراء.</p>
 <p class="eyebrow">بتدوّري على إيه؟</p>
 <div class="mchips" role="group" aria-label="الفئات">{chips}</div>{subs}
-<p style="margin-top:20px"><a class="pill" href="{DEALS}" {ext}>كل عروض النهارده على Amazon.eg ←</a></p>
-<section class="lists"><h2>قوايمي على Amazon</h2><p>الاختيار كامل حسب الموضوع، على Amazon.eg مباشرة.</p><div class="lgrid">{tiles}</div></section>
+<p style="margin-top:20px"><a class="pill" href="{DEALS}" {ext}>كل عروض النهارده على Amazon ←</a></p>
+<section class="lists"><h2>قوايمي على Amazon</h2><p>الاختيار كامل حسب الموضوع، على Amazon مباشرة.</p><div class="lgrid">{tiles}</div></section>
 {note}
 </div></div></div>{MAMA_JS}"""
-    page("deals.html", f"Amazon Deals | {BRAND}", "عروض Amazon.eg للحمل والبيبي والـ Toddler والماما، مترتبة حسب الفئة.", deals)
+    page("deals.html", f"عروض Amazon | {BRAND}", "عروض Amazon للحمل والبيبي والطفل الصغير والماما، مترتبة حسب الفئة.", deals)
 
     # ------------------------------------------------------------ codes
     COUP = [
@@ -259,53 +259,52 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     codes = phero("خصومات للماما", "Discount Codes حصرية", n="01") + f"""<main class="wrap">
 <p style="margin-top:24px">هنا هتلاقي قريب أكواد لمواقع ومنتجات حلوة. ودي لسه البداية!</p>
 <div class="cgrid">{cards}</div>{note}</main>"""
-    page("codes.html", f"Discount Codes | {BRAND}", "إزاي توفّري على Amazon.eg: Coupons وLightning Deals ومواسم التخفيضات.", codes)
 
     # ------------------------------------------------------------ must haves
     MH = [
-     dict(file="hospital-bag.html", en="Hospital Bag", title="Hospital Bag: شنطة الولادة كاملة",
+     dict(file="hospital-bag.html", en="Hospital Bag", title="شنطة الولادة: كل اللي هتحتاجيه",
           ex="القايمة اللي محتاجاها ليكي وللبيبي، من غير زيادات.",
           lead="جهّزي الشنطة من الأسبوع 34 تقريبًا. دي الحاجات اللي بجد هتحتاجيها ليكي وللبيبي.",
-          items=[("قميص نوم بزراير للرضاعة", "nursing nightgown", "قفل من قدام يسهّل الرضاعة في المستشفى"), ("Nursing bra", "nursing bra", "مريح ومن غير سلك"),
+          items=[("قميص نوم بزراير للرضاعة", "nursing nightgown", "قفل من قدام يسهّل الرضاعة في المستشفى"), ("برا رضاعة", "nursing bra", "مريح ومن غير سلك"),
                  ("فوط ما بعد الولادة", "maternity pads", "خدي كمية كفاية لأول يومين"), ("شبشب وشراب", "women slippers", "أرضيات المستشفى ساقعة"),
-                 ("لبس خروج للمولود", "newborn outfit", "مقاس Newborn و0-3 شهور"), ("Newborn diapers ومناديل", "newborn diapers", "باكو صغير يكفي"),
+                 ("لبس خروج للمولود", "newborn outfit", "مقاس المولود و0-3 شهور"), ("بامبرز مولود ومناديل", "newborn diapers", "باكو صغير يكفي"),
                  ("كرسي العربية للبيبي", "infant car seat", "لازم يكون جاهز قبل الخروج")],
           tips=["حطي ورق المستشفى والبطاقة في جيب لوحدهم فوق", "شنطة واحدة متوسطة أسهل من تلات شنط صغيرين", "جهّزي شنطة البيبي لوحدها عشان الكل يلاقي الحاجة بسرعة"]),
-     dict(file="baby-care.html", en="Baby Care", title="Baby Care Must Haves: عناية هادية وآمنة",
+     dict(file="baby-care.html", en="Baby Care", title="عناية البيبي: هادية وآمنة",
           ex="طقم العناية اللي بنستخدمه كل يوم، من المقص لحد الكريم.",
           lead="مش محتاجة رف كامل. دول الأساسيات اللي بتخلّي العناية اليومية أسهل وأهدى.",
-          items=[("Baby grooming kit", "baby grooming kit", "مقص، فرشاة، ومِشط في شنطة واحدة"), ("ترمومتر رقمي", "digital thermometer baby", "أدق للبيبي الصغير"),
-                 ("Nasal aspirator", "baby nasal aspirator", "للبرد والزكام"), ("كريم للحفاض", "diaper rash cream", "طبقة رفيعة كل تغيير"),
-                 ("Baby wash لطيف", "baby wash gentle", "من غير ريحة قوية"), ("فوطة بكابيشون", "hooded baby towel", "بتدفّي الراس بعد الحمام")],
+          items=[("طقم عناية للبيبي", "baby grooming kit", "مقص، فرشاة، ومِشط في شنطة واحدة"), ("ترمومتر رقمي", "digital thermometer baby", "أدق للبيبي الصغير"),
+                 ("شفاط مناخير", "baby nasal aspirator", "للبرد والزكام"), ("كريم للحفاض", "diaper rash cream", "طبقة رفيعة كل تغيير"),
+                 ("شاور جل لطيف للبيبي", "baby wash gentle", "من غير ريحة قوية"), ("فوطة بكابيشون", "hooded baby towel", "بتدفّي الراس بعد الحمام")],
           tips=["اختاري منتجات من غير ريحة قوية للأسابيع الأولى", "خلي طقم العناية في سلة واحدة جنب سرير التغيير", "اسألي دكتور الأطفال قبل أي منتج جديد للبشرة"]),
-     dict(file="first-foods.html", en="First Foods", title="First Foods: أول أكل للبيبي",
-          ex="كل اللي محتاجاه لما البيبي يبدأ ياكل، من المعلقة للـ Bib.",
+     dict(file="first-foods.html", en="First Foods", title="أول أكل للبيبي",
+          ex="كل اللي محتاجاه لما البيبي يبدأ ياكل، من المعلقة للمريلة.",
           lead="أغلب الأطفال بيبدأوا أكل حوالين 6 شهور، والأهم تسألي دكتور الأطفال الأول. الأدوات دي بتخلّي البداية أسهل.",
-          items=[("معالق سيليكون طرية", "baby silicone spoon", "طرية على اللثة"), ("Fruit feeder", "baby fruit feeder", "فاكهة من غير خوف من الشرقة"),
-                 ("Suction bowl", "baby suction bowl", "بيلزق في الترابيزة"), ("Bib سيليكون بجيب", "silicone bib baby", "بيوفّر غسيل كتير"),
+          items=[("معالق سيليكون طرية", "baby silicone spoon", "طرية على اللثة"), ("مصاصة فاكهة", "baby fruit feeder", "فاكهة من غير خوف من الشرقة"),
+                 ("طبق بيلزق", "baby suction bowl", "بيلزق في الترابيزة"), ("مريلة سيليكون بجيب", "silicone bib baby", "بيوفّر غسيل كتير"),
                  ("كوباية تعليم الشرب", "baby sippy cup", "بمسكتين"), ("كرسي أكل", "baby high chair", "بيتطبق لو المكان صغير")],
           tips=["السيليكون أسهل في الغسيل", "ابدأي بحاجة واحدة جديدة كل كام يوم", "اقعدي جنبه طول الأكل"]),
-     dict(file="nursery-start.html", en="Nursery Start", title="Nursery Start: أول يوم في الحضانة",
+     dict(file="nursery-start.html", en="Nursery Start", title="أول يوم في الحضانة",
           ex="الشنطة الصغيرة اللي بتخلّي أول أسبوع في الحضانة أسهل.",
           lead="الحضانة بداية كبيرة. حاجات بسيطة مكتوب عليها اسمه بتفرق كتير في أول أسبوع.",
-          items=[("Backpack صغيرة على مقاسه", "toddler backpack", "خفيفة ويقدر يشيلها لوحده"), ("لانش بوكس بخانات", "kids bento lunch box", "سهل يفتحه بنفسه"),
-                 ("زمزمية مانعة للتسريب", "kids water bottle leak proof", "جرّبيها في البيت الأول"), ("Name labels", "name labels kids clothes", "للهدوم والحاجات"),
+          items=[("شنطة ضهر صغيرة على مقاسه", "toddler backpack", "خفيفة ويقدر يشيلها لوحده"), ("لانش بوكس بخانات", "kids bento lunch box", "سهل يفتحه بنفسه"),
+                 ("زمزمية مانعة للتسريب", "kids water bottle leak proof", "جرّبيها في البيت الأول"), ("ستيكرات بالاسم", "name labels kids clothes", "للهدوم والحاجات"),
                  ("طقم هدوم احتياطي", "toddler clothes set", "يفضل في الشنطة دايمًا")],
           tips=["اكتبي الاسم على كل حاجة، حتى الغطا", "خلي الطفل يختار لون الشنطة بنفسه", "أول يوم يكون قصير لو ينفع"]),
-     dict(file="travel-toddler.html", en="Travel with Toddler", title="Travel with Toddler: السفر مع طفل صغير",
+     dict(file="travel-toddler.html", en="Travel with Toddler", title="السفر مع طفل صغير",
           ex="من الطيارة للعربية: اللي بنشيله معانا في كل سفرية.",
           lead="إحنا ساكنين في دهب، فالمشاوير الطويلة جزء من حياتنا. دي القايمة اللي بتخلّي السفر أهدى.",
-          items=[("Travel stroller خفيفة", "lightweight travel stroller", "بتتطبق بإيد واحدة"), ("علب سناكس", "toddler snack cup", "من غير ما تتدلق"),
-                 ("مخدة رقبة للأطفال", "kids neck pillow", "للنوم في العربية"), ("واقي شمس للأطفال", "kids sunscreen", "SPF 50 للبحر"),
-                 ("قبعة شمس", "toddler sun hat", "بحزام تحت الدقن"), ("Portable changing mat", "portable changing mat", "بتتطوي في الشنطة")],
+          items=[("عربية أطفال خفيفة للسفر", "lightweight travel stroller", "بتتطبق بإيد واحدة"), ("علب سناكس", "toddler snack cup", "من غير ما تتدلق"),
+                 ("مخدة رقبة للأطفال", "kids neck pillow", "للنوم في العربية"), ("واقي شمس للأطفال", "kids sunscreen", "حماية عالية للبحر"),
+                 ("قبعة شمس", "toddler sun hat", "بحزام تحت الدقن"), ("فرشة تغيير محمولة", "portable changing mat", "بتتطوي في الشنطة")],
           tips=["لعبة جديدة واحدة بتشتري لك ساعة هدوء", "السناكس في علب منفصلة أحسن من كيس كبير", "في جنوب سينا الشمس قوية، القبعة والواقي أساسيين"]),
-     dict(file="bath-time.html", en="Bath Time", title="Bath Time: حمام البيبي من غير توتر",
+     dict(file="bath-time.html", en="Bath Time", title="حمام البيبي من غير توتر",
           ex="البانيو اللي بيتطبق، والحاجات الصغيرة اللي بتخلّي الحمام لعب.",
           lead="في البيوت الصغيرة والسفر، البانيو اللي بيتطبق بيوفّر مكان كتير. إحنا بنستخدم واحد من Twistshake في دهب.",
           items=[("ترمومتر مية", "baby bath thermometer", "المية حوالين 37 درجة"), ("ألعاب حمام", "baby bath toys", "بتخلّي الحمام لعب"),
                  ("فوطة بكابيشون", "hooded baby towel", "دافية بعد الحمام"), ("كوز لشطف الشعر", "baby rinse cup", "المية ما تدخلش في عينه")],
           tips=["حضّري كل حاجة جنبك قبل ما تحطي البيبي", "متسيبيش البيبي لوحده في المية ولا ثانية", "الحمام قبل النوم بيهدّي كتير من الأطفال"],
-          pick=("B09F9XTW8V", "Twistshake Foldable Baby Bath", "ده البانيو اللي عندنا في دهب. بيتطبق ويتشال ورا الباب.")),
+          pick=("B09F9XTW8V", "بانيو Twistshake اللي بيتطبق", "ده البانيو اللي عندنا في دهب. بيتطبق ويتشال ورا الباب.")),
     ]
     for g in MH:
         boxes = ""
@@ -315,16 +314,16 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
                       f'<p>{why}</p><a class="pill" href="{amz(f"https://www.amazon.eg/dp/{asin}")}" {ext} style="align-self:flex-start">على Amazon.eg</a></div>')
         for t, q, why in g["items"]:
             boxes += (f'<h3>{t}</h3><div class="pbox"><p>{why}</p>'
-                      f'<a class="pill" href="{s(q)}" {ext} style="align-self:flex-start">الاختيارات على Amazon.eg</a></div>')
+                      f'<a class="pill" href="{s(q)}" {ext} style="align-self:flex-start">الاختيارات على Amazon</a></div>')
         tips = "".join(f"<li>{x}</li>" for x in g["tips"])
         url = BASE + g["file"]
         pin = f"https://www.pinterest.com/pin/create/button/?url={quote(url, safe='')}&description={quote(g['title'])}"
         body = (f'<main><article class="wrap narrow article">'
-                f'<p class="crumb"><a href="index.html">Home</a> ‹ <a href="guides.html">Must Haves</a> ‹ {g["en"]}</p>'
+                f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="guides.html">حاجات لازم للماما</a></p>'
                 f'<h1>{g["title"]}</h1><p class="meta">آخر تحديث: {UPDATED} · ماما رينا</p>'
                 f'{gimg(g, "4/5")}'
                 f'<p class="lead">{g["lead"]}</p>{note}'
-                f'<h2>الـ Must Haves بتوعي</h2>{boxes}'
+                f'<h2>اختياراتي</h2>{boxes}'
                 f'<div class="sum"><h2>نصايح ماما رينا</h2><ul>{tips}</ul></div>'
                 f'<div class="pinit"><h2>اعملي Pin للمقال ده</h2><p>عشان ماما تانية تلاقيه.</p><a class="pill" href="{pin}" rel="noopener" target="_blank">Pin on Pinterest</a></div>'
                 f'<p class="meta">الاختيارات مبنية على استخدامنا وعلى المواصفات وتقييمات المشترين. راجعي السعر والتوافر وقت الشراء.</p>'
@@ -333,17 +332,17 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 
     gcards = "".join(f'<article class="gcard">{gimg(g, "4/3")}<h3>{g["title"]}</h3><p>{g["ex"]}</p><a class="pill" href="{g["file"]}">اقري أكتر</a></article>' for g in MH)
     old = "".join(f'<li><a href="{f}">{t}</a></li>' for f, t in OLD_GUIDES)
-    guides = phero("Mama Must Haves / Shopping Guides", "حاجات لازم كل ماما تعرفها", n="01") + f"""<main class="wrap">
+    guides = phero("حاجات لازم للماما", "حاجات لازم كل ماما تعرفها", n="01") + f"""<main class="wrap">
 <div class="glist">{gcards}</div>
 <section class="from"><h2>أدلة تانية للبيت والسفر</h2><ul>{old}</ul></section></main>"""
-    page("guides.html", f"Must Haves | {BRAND}", "قوايم Must Haves للأم والبيبي: شنطة الولادة، العناية، أول أكل، الحضانة، السفر، الحمام.", guides)
+    page("guides.html", f"حاجات لازم للماما | {BRAND}", "قوايم للأم والبيبي: شنطة الولادة، العناية، أول أكل، الحضانة، السفر، الحمام.", guides)
 
     # ------------------------------------------------------------ whatsapp
-    wa = phero("WhatsApp Channel", "الـ Deals على WhatsApp أول بأول", n="01") + f"""<main class="wrap narrow">
-<p style="margin-top:24px">في الـ Channel بتوصلك أحسن الـ Deals للأم والبيبي أول ما تنزل، من غير جروبات ومن غير ما حد يشوف رقمك.</p>
-<ul><li>Deals مختارة، مش كل حاجة</li><li>قوايم جديدة للـ Must Haves</li><li>تنبيه قبل مواسم التخفيضات: White Friday ورمضان والعيد</li></ul>
-<p style="margin-top:16px"><a class="pill" href="{WA}" rel="noopener" target="_blank">Join WhatsApp Channel</a></p></main>"""
-    page("whatsapp.html", f"WhatsApp Channel | {BRAND}", "WhatsApp Channel حاجات ماما رينا: الـ Deals أول بأول.", wa)
+    wa = phero("قناة WhatsApp", "العروض على WhatsApp أول بأول", n="01") + f"""<main class="wrap narrow">
+<p style="margin-top:24px">في القناة بتوصلك أحسن العروض للأم والبيبي أول ما تنزل، من غير جروبات ومن غير ما حد يشوف رقمك.</p>
+<ul><li>عروض مختارة، مش كل حاجة</li><li>قوايم جديدة للماما والبيبي</li><li>تنبيه قبل مواسم التخفيضات: الجمعة البيضا ورمضان والعيد</li></ul>
+<p style="margin-top:16px"><a class="pill" href="{WA}" rel="noopener" target="_blank">ادخلي قناة WhatsApp</a></p></main>"""
+    page("whatsapp.html", f"قناة WhatsApp | {BRAND}", "قناة WhatsApp حاجات ماما رينا: العروض أول بأول.", wa)
 
     # ------------------------------------------------------------ about
     about = phero("عني", "اعرفي مين ورا حاجات ماما رينا", n="07") + f"""<main class="wrap narrow article">

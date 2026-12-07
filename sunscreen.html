@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://hagatmamarena.circway.com/sunscreen.html">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
 /* Layout: one calm reading column on a sea-white ground; a deep Red Sea band with a gold sun carries the brand */
 :root{
@@ -118,10 +118,110 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 .prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+
+/* Layout after mamasachen.de: pink bands, white rounded cards, plum pill buttons, photo heroes with a rounded pink panel */
+:root{--pink:#BCC8A8;--plum:#4F6B45;--blush:#EFE8D8;--plum-ink:#2C3D27;--gold:#C9A44C}
+body{font-family:"DM Sans","Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.75;background:#fff;color:#1F2420}
+h1,h2,h3,h4{font-family:"Lexend","Readex Pro",Tahoma,sans-serif;font-weight:500}
+a{color:var(--plum)}
+.top{background:var(--pink);color:var(--plum-ink);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px;flex-wrap:nowrap}
+.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--plum-ink)}
+.logo b{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:1.35rem}
+.logo small{font-family:"Lexend",sans-serif;font-size:.72rem;letter-spacing:.14em;color:var(--plum)}
+.pill{display:inline-block;white-space:nowrap;background:var(--plum);color:#fff!important;text-decoration:none;font-weight:600;border-radius:8px;padding:9px 18px;font-size:.92rem;border:0}
+.pill:hover{filter:brightness(1.1)}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;border:1.5px solid var(--plum-ink);border-radius:6px;width:40px;height:36px;display:grid;place-items:center;color:var(--plum-ink);font-size:1.2rem}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;inset-inline-end:0;top:46px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(44,61,39,.18);padding:10px;display:flex;flex-direction:column;min-width:230px}
+.menu nav a{color:var(--plum-ink);text-decoration:none;padding:9px 12px;border-radius:8px}
+.menu nav a:hover,.menu nav a[aria-current="page"]{background:var(--blush)}
+.deskNav{display:none;gap:18px;white-space:nowrap;font-size:.9rem}
+.deskNav a{color:var(--plum-ink);text-decoration:none;font-weight:500}
+@media (min-width:1180px){.deskNav{display:flex}.menu{display:none}}
+.top .logo{flex:0 0 auto}
+.phero{position:relative;min-height:440px;background:#d8d3c4 center/cover no-repeat;display:flex;align-items:flex-end}
+.phero>.slot{position:absolute;inset:0;align-items:flex-start;padding-top:40px;border-radius:0;border:0;aspect-ratio:auto!important;height:100%}
+.phero .panel{position:relative;width:100%;background:rgba(79,107,69,.88);border-start-start-radius:0;border-start-end-radius:40px;color:#fff;padding:26px max(18px,calc((100% - 1040px)/2)) 30px}
+.phero .panel small{font-size:.9rem}
+.phero h1{font-size:clamp(1.8rem,5.5vw,2.8rem);color:#fff;margin:8px 0 10px;max-width:22ch}
+.phero p{max-width:40em}
+.phero .pill{margin-top:18px}
+@media(min-width:900px){.phero{min-height:640px}.phero .panel{width:58%;padding:40px 48px 44px;margin-bottom:0}}
+.band{background:var(--pink);padding-block:28px}
+.band .wrap{display:flex;flex-direction:column;gap:26px}
+.tile{background:#fff;border-radius:22px;text-align:center;padding:26px 22px 0;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden}
+.tile h3{font-size:1.5rem}
+.tile .arc{width:100%;border-radius:999px 999px 0 0;overflow:hidden;margin-top:12px;aspect-ratio:16/7}
+.tile .arc .ph{height:100%;border-radius:0;border:0}
+.tile .arc img[src*="tile-codes"]{object-position:center 62%}.tile .arc img[src*="tile-guides"]{object-position:center 38%}.tile .arc img[src*="parcels"]{object-position:center 30%}
+.intro{padding-block:34px 4px;text-align:center}
+.intro h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.who{display:grid;grid-template-columns:1fr;gap:26px;padding-block:40px}
+.circle{display:flex;gap:8px;justify-content:center}
+.circle .ph{width:min(42%,190px);aspect-ratio:1/2!important;border:0}
+.circle .ph:first-child{border-radius:999px 0 0 999px}
+.circle .ph:last-child{border-radius:0 999px 999px 0}
+.who small{font-size:.9rem}
+.who h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:8px 0 12px}
+@media (min-width:860px){.who{grid-template-columns:1fr 1.2fr;align-items:center}.band .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center}}
+.news{position:relative;background:#cbc5b2 center/cover;padding:80px 18px 50px}
+.news>.slot{position:absolute;inset:0;align-items:flex-start;padding-top:30px;border-radius:0;border:0;aspect-ratio:auto!important;height:100%}
+.news .over{position:absolute;inset:auto 0 0 0;top:90px;background:rgba(79,107,69,.82);border-start-end-radius:40px}
+.news .box{position:relative;max-width:380px;margin-inline:auto;background:rgba(246,241,230,.96);padding:22px;display:flex;flex-direction:column;gap:12px}
+.news .box h2{font-size:1.6rem}
+.news .box .pill{text-align:center}
+.foot2{background:var(--pink);color:var(--plum-ink);text-align:center}
+.foot2 .wrap{display:flex;flex-direction:column;gap:6px;padding-block:24px}
+.foot2 a{color:var(--plum);text-decoration:none}
+.foot2 .aff{background:#fff;color:#1F2420;padding:16px;font-size:.92rem}
+.ph{display:block;width:100%;object-fit:cover}
+.slot{background:repeating-linear-gradient(135deg,#F6F1E6 0 14px,#F1D0EA 14px 28px);color:var(--plum);display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--plum);border-radius:18px;padding:10px;font-weight:600;font-size:.9rem}
+.page{background:#FBF8F1}
+.phero .pill,.news .pill[href*=instagram]{background:var(--gold)!important;color:#2C2205!important}
+.band .tile h3,.band h2{color:var(--plum-ink)}
+.sheet{background:#fff;border-radius:0 0 22px 22px;padding:28px 0 40px}
+.sheet h1{font-family:"Lexend","Readex Pro",serif;color:var(--plum-ink);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.25}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--plum-ink);margin:22px 0 10px}
+.mchips{display:flex;flex-wrap:wrap;gap:10px}
+.mchip{font:inherit;font-size:.95rem;background:#fff;border:1.5px solid var(--blush);color:#1F2420;border-radius:999px;padding:6px 16px;cursor:pointer}
+.mchip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.subchips{display:flex;flex-wrap:wrap;gap:10px;border-top:1.5px dashed var(--blush);margin-top:14px;padding-top:14px}
+.subchips[hidden]{display:none}
+.subchips a{border:1.5px solid var(--blush);border-radius:999px;padding:6px 16px;text-decoration:none;color:#1F2420;font-size:.92rem}
+.lists{background:#F6F1E6;border-radius:20px;padding:20px;margin-top:26px}
+.lists h2{font-family:"Lexend","Readex Pro",serif;color:var(--plum-ink);font-size:1.35rem}
+.lists p{font-size:.9rem;color:#5A5F55}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+.lgrid a{background:var(--blush);border-radius:14px;padding:14px;text-decoration:none;color:var(--plum-ink);display:flex;flex-direction:column;gap:14px;font-weight:600}
+.lgrid a small{font-weight:400;font-size:.78rem}
+.lgrid a[hidden]{display:none}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
+.coupon{background:#fff;box-shadow:0 2px 14px rgba(44,61,39,.1);display:flex;flex-direction:column;gap:10px;padding:0 0 18px;overflow:hidden}
+.coupon .art{position:relative;aspect-ratio:16/10;background:var(--blush);display:grid;place-items:center;color:var(--plum);font-family:"Lexend","Readex Pro",sans-serif;font-size:1.4rem;font-weight:600}
+.coupon .badge{position:absolute;top:14px;inset-inline-start:14px;background:#C9A44C;color:#2C2205;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:4px}
+.coupon h3,.coupon p,.coupon details,.coupon .code,.coupon .pill{margin-inline:18px}
+.coupon h3{font-size:1.1rem}
+.coupon p{font-size:.92rem;color:#3a3a3a}
+.coupon .code{border:2px dashed #E9C46A;background:#FFF3C4;text-align:center;font-weight:700;letter-spacing:.06em;padding:4px}
+.coupon .pill{text-align:center;text-transform:uppercase;font-size:.82rem}
+.glist{display:flex;flex-direction:column;gap:22px;margin-top:22px}
+.gcard{background:#fff;box-shadow:0 2px 14px rgba(44,61,39,.1);padding:20px;display:flex;flex-direction:column;gap:12px}
+.gcard h3{font-size:1.15rem}
+.gcard p{font-size:.92rem}
+.gcard .pill{align-self:flex-start}
+@media (min-width:860px){.glist{display:grid;grid-template-columns:repeat(3,1fr)}}
+.pbox{border:1px solid #eee;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pbox h3{font-size:1.1rem}
+.pinit{border:2px solid var(--plum);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.article .ph{border-radius:14px}
+.sum{background:var(--blush)!important;color:var(--plum-ink)!important}.sum h2{color:var(--plum)!important}
+.note{border-color:var(--blush)}
 </style>
 </head>
 <body>
-<div dir="rtl" lang="ar"><header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>حاجات ماما رينا</a><nav class="nav" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="index.html#guides">أدلة الشراء</a><a href="about.html">عن الموقع</a><a href="contact.html">تواصل معانا</a></nav></div></header><main><article class="wrap narrow article"><p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="index.html#guides">أدلة الشراء</a> ‹ العناية الشخصية</p><h1>واقي الشمس في مصر: SPF كام، وكمية قد إيه، وتجدده إمتى</h1><p class="lead">إحنا في دهب، والشمس هنا مش هزار أغلب السنة. واقي الشمس من الحاجات اللي ناس كتير بتشتريها صح وتستخدمها غلط. الدليل ده عن الاتنين.</p><p class="meta">آخر تحديث: ديسمبر 2026 · فريق حاجات ماما رينا</p><figure class="hero-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="واقي شمس على الشط" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
+<div dir="rtl" lang="ar"><header class="top"><div class="wrap"><a class="logo" href="index.html"><b>حاجات ماما رينا</b><small dir="ltr">HAGAT MAMA RENA</small></a><nav class="deskNav" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="deals.html">عروض Amazon</a><a href="guides.html">حاجات لازم للماما</a><a href="whatsapp.html">قناة WhatsApp</a><a href="https://www.instagram.com/hagatmamarena" rel="noopener" target="_blank">Instagram</a><a href="https://www.pinterest.com/hagatmamarena" rel="noopener" target="_blank">Pinterest</a></nav><a class="pill" href="deals.html">عروض Amazon</a><details class="menu"><summary aria-label="القائمة">☰</summary><nav><a href="index.html">الرئيسية</a><a href="deals.html">عروض Amazon</a><a href="guides.html">حاجات لازم للماما</a><a href="whatsapp.html">قناة WhatsApp</a><a href="https://www.instagram.com/hagatmamarena" rel="noopener" target="_blank">Instagram</a><a href="https://www.pinterest.com/hagatmamarena" rel="noopener" target="_blank">Pinterest</a></nav></details></div></header><main><article class="wrap narrow article"><p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="guides.html">حاجات لازم للماما</a> ‹ العناية الشخصية</p><h1>واقي الشمس في مصر: SPF كام، وكمية قد إيه، وتجدده إمتى</h1><p class="lead">إحنا في دهب، والشمس هنا مش هزار أغلب السنة. واقي الشمس من الحاجات اللي ناس كتير بتشتريها صح وتستخدمها غلط. الدليل ده عن الاتنين.</p><p class="meta">آخر تحديث: ديسمبر 2026 · فريق حاجات ماما رينا</p><figure class="hero-art"><svg class="art" direction="ltr" viewBox="0 0 320 180" role="img" aria-label="واقي شمس على الشط" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#0D3B47"/>
 <circle cx="250" cy="52" r="26" fill="#D9A22B"/>
 <g stroke="#F0C766" stroke-width="4" stroke-linecap="round"><path d="M250 12v10"/><path d="M250 82v10"/><path d="M210 52h10"/><path d="M280 52h10"/><path d="M222 24l7 7"/><path d="M271 73l7 7"/><path d="M278 24l-7 7"/></g>
 <path d="M0 140c50-14 90 6 160-6s110-4 160 4v42H0z" fill="#E9D3A6"/>
@@ -129,7 +229,7 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 <rect x="92" y="58" width="56" height="92" rx="14" fill="#F4F8F8"/>
 <rect x="104" y="38" width="32" height="24" rx="5" fill="#C8436B"/>
 <rect x="100" y="86" width="40" height="30" rx="5" fill="#D9A22B"/>
-<text x="120" y="106" font-family="sans-serif" font-weight="700" font-size="13" fill="#0A2A33" text-anchor="middle">50+</text></svg></figure><div class="sum"><h2>باختصار</h2><ul><li>30 لليوم العادي، 50 للبحر والصحرا</li><li>لازم يكون واسع الطيف</li><li>صباعين للوش، وجدّد كل ساعتين</li><li>الدليل ده معلومات عامة مش نصيحة طبية. لو عندك مشكلة جلدية اسأل دكتور</li></ul></div><script>window.WD_sun=function(s){var t={oily:'قوام خفيف، جل أو فلويد، مكتوب عليه إنه مش بيسد المسام',dry:'قوام كريمي فيه ترطيب',sens:'واقي معدني، أكسيد الزنك أو ثاني أكسيد التيتانيوم، ومن غير عطر'}[s.skin];var spf=s.use==='sea'?'SPF 50، ومقاوم للمية، وجدّده كل ساعتين وبعد كل نزلة':'SPF 30 كفاية، وجدّده لو هتقعد في الشمس';return 'دوّر على: <b>'+t+'</b>.<br>الحماية: <b>'+spf+'</b>. وفي كل الحالات لازم يكون واسع الطيف.'};</script><section class="tool" data-tool="sun"><h2>أنهي واقي يناسبك؟</h2><label>نوع بشرتك</label><div class="row" data-group="skin" role="group" aria-label="نوع بشرتك"><button type="button" class="chip" data-v="oily" aria-pressed="true">دهنية</button><button type="button" class="chip" data-v="dry" aria-pressed="false">جافة</button><button type="button" class="chip" data-v="sens" aria-pressed="false">حساسة أو أطفال</button></div><label>هتستخدمه فين</label><div class="row" data-group="use" role="group" aria-label="هتستخدمه فين"><button type="button" class="chip" data-v="city" aria-pressed="false">يوم عادي في المدينة</button><button type="button" class="chip" data-v="sea" aria-pressed="true">بحر أو صحرا</button></div><div class="answer" aria-live="polite"></div></section><p class="note">بعض الروابط في الموقع روابط تسويق بالعمولة لأمازون مصر. لو اشتريت من خلالها ممكن ناخد عمولة صغيرة من غير ما السعر يزيد عليك. <a href="disclosure.html">التفاصيل هنا</a>.</p><h2>رقم الـ SPF معناه إيه</h2><p>الـ SPF بيقيس الحماية من أشعة UVB، اللي بتسبب الحرق. SPF 30 بيحجب حوالي 97% منها، و SPF 50 حوالي 98%. يعني الفرق بينهم صغير.</p><p>للاستخدام اليومي في المدينة، 30 مناسب. للبحر والصحرا والقعدة الطويلة في الشمس، خليه 50.</p><h2>دوّر على «واسع الطيف»</h2><p>الـ SPF لوحده مش كفاية. أشعة UVA بتدخل أعمق في الجلد وليها دور في التصبغات وعلامات السن. دوّر على عبارة Broad Spectrum، أو علامة PA وجنبها علامات +. كل ما زادت العلامات زادت الحماية.</p><h2>الكمية: أكتر مما إنت متعود</h2><ul><li>للوش والرقبة: خط بطول صباعين، السبابة والوسطى</li><li>للجسم كله: حوالي 30 مل، يعني قد فنجان قهوة صغير</li><li>متنساش الودان، ورا الرقبة، وضهر الرجلين</li></ul><p>لو بتحط نص الكمية، بتاخد حماية أقل بكتير من المكتوب على العلبة.</p><h2>تجدده إمتى</h2><p>كل ساعتين في الشمس، وبعد النزول في المية أو العرق الكتير، حتى لو مكتوب عليه مقاوم للمية. العبارة دي معناها إنه بيستحمل 40 أو 80 دقيقة في المية حسب المكتوب، مش طول اليوم.</p><h2>اختار على حسب بشرتك</h2><ul><li>بشرة دهنية: قوام خفيف، جل أو فلويد، ومكتوب عليه إنه مش بيسد المسام</li><li>بشرة جافة: قوام كريمي فيه ترطيب</li><li>بشرة حساسة أو أطفال: واقي معدني، أكسيد الزنك أو ثاني أكسيد التيتانيوم، ومن غير عطر</li></ul><h2>في البحر</h2><p>لو نازل سنوركلينج أو غطس عند الشعاب، تيشيرت السباحة بكم طويل بيحميك أحسن من أي كريم وبيقلل الكمية اللي بتنزل في المية. وناس كتير هنا بتفضّل الواقي المعدني للسبب ده.</p><h2>الصلاحية والتخزين</h2><p>بص على تاريخ الصلاحية، وعلى رمز العلبة المفتوحة اللي بيقولك يفضل صالح كام شهر بعد الفتح. ومتسيبوش في العربية أو في الشمس المباشرة؛ الحرارة بتبوّظ التركيبة.</p><section class="pick"><span class="tag">اختيار مناسب</span><h2>La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF50+</h2><p>اخترناه لأنه بيطابق اللي في الدليل ده:</p><ul><li>SPF 50+ للبحر والصحرا</li><li>واسع الطيف وبيغطي UVA الطويلة</li><li>قوام سايل خفيف يناسب البشرة الدهنية والجو الحر</li><li>من أكتر الواقيات تقييمًا على أمازون مصر</li></ul><p class="meta">مش جرّبناه بنفسنا. الاختيار مبني على المواصفات وتقييمات المشترين على أمازون مصر. راجع السعر والتوافر وقت الشراء.</p><a class="btn" href="https://www.amazon.eg/dp/B09SLF5ZH8?tag=hagatmamarena-21" rel="nofollow sponsored noopener" target="_blank">شوفه على أمازون مصر</a></section><p><a href="https://www.amazon.eg/s?k=%D9%88%D8%A7%D9%82%D9%8A%20%D8%B4%D9%85%D8%B3&tag=hagatmamarena-21" rel="nofollow sponsored noopener" target="_blank">أو شوف كل الاختيارات المتاحة على أمازون مصر</a></p></article></main><footer class="foot"><div class="wrap"><nav aria-label="روابط"><a href="about.html">عن الموقع</a><a href="disclosure.html">الإفصاح عن العمولة</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">تواصل معانا</a></nav><p>بصفتنا شريك في برنامج أمازون للتسويق بالعمولة، بنكسب من عمليات الشراء المؤهلة. الأسعار والتوافر بيتغيّروا، والمرجع دايمًا صفحة المنتج على أمازون مصر.</p><p>© 2026 حاجات ماما رينا · Hagat Mama Rena · دهب، جنوب سيناء</p></div></footer></div><script>(function(){
+<text x="120" y="106" font-family="sans-serif" font-weight="700" font-size="13" fill="#0A2A33" text-anchor="middle">50+</text></svg></figure><div class="sum"><h2>باختصار</h2><ul><li>30 لليوم العادي، 50 للبحر والصحرا</li><li>لازم يكون واسع الطيف</li><li>صباعين للوش، وجدّد كل ساعتين</li><li>الدليل ده معلومات عامة مش نصيحة طبية. لو عندك مشكلة جلدية اسأل دكتور</li></ul></div><script>window.WD_sun=function(s){var t={oily:'قوام خفيف، جل أو فلويد، مكتوب عليه إنه مش بيسد المسام',dry:'قوام كريمي فيه ترطيب',sens:'واقي معدني، أكسيد الزنك أو ثاني أكسيد التيتانيوم، ومن غير عطر'}[s.skin];var spf=s.use==='sea'?'SPF 50، ومقاوم للمية، وجدّده كل ساعتين وبعد كل نزلة':'SPF 30 كفاية، وجدّده لو هتقعد في الشمس';return 'دوّر على: <b>'+t+'</b>.<br>الحماية: <b>'+spf+'</b>. وفي كل الحالات لازم يكون واسع الطيف.'};</script><section class="tool" data-tool="sun"><h2>أنهي واقي يناسبك؟</h2><label>نوع بشرتك</label><div class="row" data-group="skin" role="group" aria-label="نوع بشرتك"><button type="button" class="chip" data-v="oily" aria-pressed="true">دهنية</button><button type="button" class="chip" data-v="dry" aria-pressed="false">جافة</button><button type="button" class="chip" data-v="sens" aria-pressed="false">حساسة أو أطفال</button></div><label>هتستخدمه فين</label><div class="row" data-group="use" role="group" aria-label="هتستخدمه فين"><button type="button" class="chip" data-v="city" aria-pressed="false">يوم عادي في المدينة</button><button type="button" class="chip" data-v="sea" aria-pressed="true">بحر أو صحرا</button></div><div class="answer" aria-live="polite"></div></section><p class="note">بعض اللينكات هنا لينكات عمولة من Amazon. لو اشتريتي من خلالها ممكن آخد عمولة صغيرة، من غير ما السعر يزيد عليكي. <a href="disclosure.html">التفاصيل هنا</a>.</p><h2>رقم الـ SPF معناه إيه</h2><p>الـ SPF بيقيس الحماية من أشعة UVB، اللي بتسبب الحرق. SPF 30 بيحجب حوالي 97% منها، و SPF 50 حوالي 98%. يعني الفرق بينهم صغير.</p><p>للاستخدام اليومي في المدينة، 30 مناسب. للبحر والصحرا والقعدة الطويلة في الشمس، خليه 50.</p><h2>دوّر على «واسع الطيف»</h2><p>الـ SPF لوحده مش كفاية. أشعة UVA بتدخل أعمق في الجلد وليها دور في التصبغات وعلامات السن. دوّر على عبارة Broad Spectrum، أو علامة PA وجنبها علامات +. كل ما زادت العلامات زادت الحماية.</p><h2>الكمية: أكتر مما إنت متعود</h2><ul><li>للوش والرقبة: خط بطول صباعين، السبابة والوسطى</li><li>للجسم كله: حوالي 30 مل، يعني قد فنجان قهوة صغير</li><li>متنساش الودان، ورا الرقبة، وضهر الرجلين</li></ul><p>لو بتحط نص الكمية، بتاخد حماية أقل بكتير من المكتوب على العلبة.</p><h2>تجدده إمتى</h2><p>كل ساعتين في الشمس، وبعد النزول في المية أو العرق الكتير، حتى لو مكتوب عليه مقاوم للمية. العبارة دي معناها إنه بيستحمل 40 أو 80 دقيقة في المية حسب المكتوب، مش طول اليوم.</p><h2>اختار على حسب بشرتك</h2><ul><li>بشرة دهنية: قوام خفيف، جل أو فلويد، ومكتوب عليه إنه مش بيسد المسام</li><li>بشرة جافة: قوام كريمي فيه ترطيب</li><li>بشرة حساسة أو أطفال: واقي معدني، أكسيد الزنك أو ثاني أكسيد التيتانيوم، ومن غير عطر</li></ul><h2>في البحر</h2><p>لو نازل سنوركلينج أو غطس عند الشعاب، تيشيرت السباحة بكم طويل بيحميك أحسن من أي كريم وبيقلل الكمية اللي بتنزل في المية. وناس كتير هنا بتفضّل الواقي المعدني للسبب ده.</p><h2>الصلاحية والتخزين</h2><p>بص على تاريخ الصلاحية، وعلى رمز العلبة المفتوحة اللي بيقولك يفضل صالح كام شهر بعد الفتح. ومتسيبوش في العربية أو في الشمس المباشرة؛ الحرارة بتبوّظ التركيبة.</p><section class="pick"><span class="tag">اختيار مناسب</span><h2>La Roche-Posay Anthelios UVMune 400 Invisible Fluid SPF50+</h2><p>اخترناه لأنه بيطابق اللي في الدليل ده:</p><ul><li>SPF 50+ للبحر والصحرا</li><li>واسع الطيف وبيغطي UVA الطويلة</li><li>قوام سايل خفيف يناسب البشرة الدهنية والجو الحر</li><li>من أكتر الواقيات تقييمًا على أمازون مصر</li></ul><p class="meta">مش جرّبناه بنفسنا. الاختيار مبني على المواصفات وتقييمات المشترين على أمازون مصر. راجع السعر والتوافر وقت الشراء.</p><a class="btn" href="https://www.amazon.eg/dp/B09SLF5ZH8?tag=hagatmamarena-21" rel="nofollow sponsored noopener" target="_blank">شوفه على أمازون مصر</a></section><p><a href="https://www.amazon.eg/s?k=%D9%88%D8%A7%D9%82%D9%8A%20%D8%B4%D9%85%D8%B3&tag=hagatmamarena-21" rel="nofollow sponsored noopener" target="_blank">أو شوف كل الاختيارات المتاحة على أمازون مصر</a></p></article></main><footer class="foot2"><div class="wrap"><a href="about.html">عن ماما رينا</a><a href="disclosure.html">الإفصاح عن العمولة</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">كلّميني</a><a href="https://www.instagram.com/hagatmamarena" rel="noopener" target="_blank" dir="ltr">Instagram @hagatmamarena</a></div><p class="aff">بصفتي شريكة في برنامج Amazon Associates، بكسب من عمليات الشراء المؤهلة. الأسعار والتوافر بيتغيّروا، والمرجع دايمًا صفحة المنتج على Amazon.eg.</p><p class="aff" style="padding-top:0">© 2026 حاجات ماما رينا · Hagat Mama Rena · دهب، جنوب سينا</p></footer></div><script>(function(){
 function each(s,f,r){(r||document).querySelectorAll(s).forEach(f)}
 each('.tool',function(t){
  var fn=window['WD_'+t.dataset.tool];var out=t.querySelector('.answer');

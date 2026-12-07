@@ -116,7 +116,7 @@ main{display:flex;flex-direction:column;gap:56px;padding-block:44px 64px}
 NAV = [("index.html", "الرئيسية"), ("index.html#guides", "أدلة الشراء"), ("about.html", "عن الموقع"), ("contact.html", "تواصل معانا")]
 FOOT = [("about.html", "عن الموقع"), ("disclosure.html", "الإفصاح عن العمولة"), ("privacy.html", "سياسة الخصوصية"), ("contact.html", "تواصل معانا")]
 
-DISCLOSURE_SHORT = 'بعض اللينكات هنا لينكات Affiliate لـ Amazon.eg. لو اشتريتي من خلالها ممكن آخد عمولة صغيرة، من غير ما السعر يزيد عليكي. <a href="disclosure.html">التفاصيل هنا</a>.'
+DISCLOSURE_SHORT = 'بعض اللينكات هنا لينكات عمولة من Amazon. لو اشتريتي من خلالها ممكن آخد عمولة صغيرة، من غير ما السعر يزيد عليكي. <a href="disclosure.html">التفاصيل هنا</a>.'
 
 
 def header(cur):
@@ -413,7 +413,7 @@ for g in GUIDES:
         from urllib.parse import quote
         cta += f'<p><a href="{amz('https://www.amazon.eg/s?k=' + quote(g["q"]))}" rel="nofollow sponsored noopener" target="_blank">أو شوف كل الاختيارات المتاحة على أمازون مصر</a></p>'
     body = (f'<main><article class="wrap narrow article">'
-            f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="guides.html">Must Haves</a> ‹ {g["tag"]}</p>'
+            f'<p class="crumb"><a href="index.html">الرئيسية</a> ‹ <a href="guides.html">حاجات لازم للماما</a> ‹ {g["tag"]}</p>'
             f'<h1>{g["title"]}</h1><p class="lead">{g["lead"]}</p>'
             f'<p class="meta">آخر تحديث: {UPDATED} · فريق {BRAND}</p>'
             f'<figure class="hero-art">{pic(g["file"])}</figure>'
