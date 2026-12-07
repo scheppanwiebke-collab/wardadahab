@@ -265,5 +265,5 @@ var f=document.querySelector('.filters');
 if(f){f.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;each('.chip',function(x){x.setAttribute('aria-pressed','false')},f);c.setAttribute('aria-pressed','true');
  each('.cards .card',function(k){k.hidden=c.dataset.v!=='all'&&k.dataset.cat!==c.dataset.v})})}
 })();</script><script>(function(){var T={};var p=new URLSearchParams(location.search),c=p.get('utm_campaign')||'';if(p.get('utm_source')!=='meta'||!/^[a-z0-9_-]{1,40}$/.test(c))return;var q='utm_source=meta&utm_campaign='+c;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('amazon.eg')>-1){if(T[c])a.setAttribute('href',/tag=/.test(h)?h.replace(/tag=[^&]+/,'tag='+T[c]):h+(h.indexOf('?')>-1?'&':'?')+'tag='+T[c]);}else if(!/^(https?:|mailto:|#)/.test(h)){var x=h.split('#');a.setAttribute('href',x[0]+(x[0].indexOf('?')>-1?'&':'?')+q+(x[1]?'#'+x[1]:''));}});})();</script>
-</body>
+<style>.langbtn{position:fixed;bottom:16px;left:16px;z-index:99;background:#2C3D27;color:#fff!important;border-radius:999px;padding:10px 16px;font:600 15px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}</style><a class="langbtn" href="de/deals.html" lang="de">🇩🇪 Deutsch</a></body>
 </html>
