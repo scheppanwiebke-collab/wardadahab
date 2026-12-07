@@ -465,7 +465,7 @@ simple("contact.html", "كلّميني", "إزاي تكلّمي ماما رين�
 <h2>Instagram</h2>
 <p>ابعتي لي رسالة على <a href="https://www.instagram.com/hagatmamarena" rel="noopener" target="_blank" dir="ltr">@hagatmamarena</a></p>
 <h2>WhatsApp Channel</h2>
-<p>الـ Deals أول بأول: <a href="{mama.WA}" rel="noopener" target="_blank">Join WhatsApp Channel</a></p>
+<p>العروض أول بأول: <a href="{mama.WA}" rel="noopener" target="_blank">ادخلي قناة WhatsApp</a></p>
 <h2>برد إمتى</h2>
 <p>بحاول أرد في خلال يومين لتلاتة. الطلبات والشحن والاسترجاع عند خدمة عملاء Amazon مباشرة، لأن البيع والشحن من عندهم.</p>
 <h2>لقيتي غلطة؟</h2>
