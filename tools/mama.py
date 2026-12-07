@@ -274,11 +274,11 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
              "B07XC6YCC5": "💧", "B0B21ZM7LJ": "🧦", "B0BYNDL3SW": "🦷", "B08YNLMZXZ": "🖍️", "B09TXBRWY2": "🌀",
              "B0041RRX6M": "🦆", "B09F9XTW8V": "🛁", "B0BX9VZZZY": "📹", "B01CKKOIZU": "🪥", "B094DSPJQB": "🧸", "B0DBQ82S37": "🍽️", "B0DHSF6J6Y": "👕", "B0DHSF7DP6": "🦖"}
     # Wiebke 07.12.: keep it small, only the products we are working on right now (own tracking ID each)
-    KACHELN = [("B07HJ89ZL8", "dec2026_1-21", "كورة Oball", "⚽"),
-               ("B01CKKOIZU", "dec2026_2-21", "فرشة سنان Jordan Step 1", "🪥")]
-    def kachel(asin, tag, name, icon):
+    KACHELN = [("B07HJ89ZL8", "dec2026_1-21", "كورة Oball", "img/prod-oball.jpg"),
+               ("B01CKKOIZU", "dec2026_2-21", "فرشة سنان Jordan Step 1", "img/prod-zahnbuerste.jpg")]
+    def kachel(asin, tag, name, photo):  # Rena's own photos of Theodor with the product
         href = f"https://www.amazon.eg/dp/{asin}?tag={tag}"
-        return (f'<article class="prow"><a class="pimg" href="{href}" {ext}><span aria-hidden="true">{icon}</span></a>'
+        return (f'<article class="prow"><a class="pimg" href="{href}" {ext}><img src="{photo}" alt="{name}" loading="lazy" style="object-fit:cover"></a>'
                 f'<div><h3>{name}</h3><a class="pill" href="{href}" {ext}>شوفيه على Amazon ←</a></div></article>')
     plist = '<div class="plist">' + "".join(kachel(*k) for k in KACHELN) + '</div>'
 
