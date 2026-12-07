@@ -172,7 +172,7 @@ def footer_html():
     return ('<footer class="foot2"><div class="wrap">'
             '<a href="about.html">عن ماما رينا</a><a href="disclosure.html">الإفصاح عن العمولة</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">كلّميني</a>'
             f'<a href="{IG}" rel="noopener" target="_blank" dir="ltr">Instagram @hagatmamarena</a></div>'
-            '<p class="aff">بصفتي شريكة في برنامج Amazon Associates، بكسب من عمليات الشراء المؤهلة. الأسعار والتوافر بيتغيّروا، والمرجع دايمًا صفحة المنتج على Amazon.eg.</p>'
+            '<p class="aff">بصفتي شريكة في برنامج Amazon Associates، بكسب من عمليات الشراء المؤهلة. الأسعار والتوافر بيتغيّروا، والمرجع دايمًا صفحة المنتج على Amazon.</p>'
             '<p class="aff" style="padding-top:0">© 2026 حاجات ماما رينا · Hagat Mama Rena · دهب، جنوب سينا</p></footer>')
 
 
@@ -384,7 +384,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
         if g.get("pick"):
             asin, name, why = g["pick"]
             boxes += (f'<h3 dir="ltr">{name}</h3><div class="pbox"><a href="{amz(f"https://www.amazon.eg/dp/{asin}")}" {ext} dir="ltr"><b>{name}</b></a>'
-                      f'<p>{why}</p><a class="pill" href="{amz(f"https://www.amazon.eg/dp/{asin}")}" {ext} style="align-self:flex-start">على Amazon.eg</a></div>')
+                      f'<p>{why}</p><a class="pill" href="{amz(f"https://www.amazon.eg/dp/{asin}")}" {ext} style="align-self:flex-start">شوفيه على Amazon</a></div>')
         for t, q, why in g["items"]:
             boxes += (f'<h3>{t}</h3><div class="pbox"><p>{why}</p>'
                       f'<a class="pill" href="{s(q)}" {ext} style="align-self:flex-start">الاختيارات على Amazon</a></div>')
@@ -428,8 +428,8 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 {slot("08", "16/9")}
 <h2>مهمتي وقيمي</h2>
 <h3>مهمتي</h3><p>إن كل ماما في المنطقة تلاقي الحاجة الصح من أول مرة، من غير ما تضيّع وقت وفلوس.</p>
-<h3>قيمي</h3><ul><li>بقول بوضوح لو جرّبت حاجة بنفسي ولا لأ</li><li>من غير Mom-shaming، كل ماما بتعمل اللي يناسب بيتها</li><li>مفيش أسعار مضروبة: السعر الحقيقي دايمًا على Amazon.eg</li></ul>
+<h3>قيمي</h3><ul><li>بقول بوضوح لو جرّبت حاجة بنفسي ولا لأ</li><li>من غير ما نحكم على حد، كل ماما بتعمل اللي يناسب بيتها</li><li>مفيش أسعار مضروبة: السعر الحقيقي دايمًا على Amazon</li></ul>
 <h2>الموقع بيكسب إزاي</h2>
-<p>من روابط Amazon.eg. لو اشتريتي من لينك عندي، ممكن آخد عمولة صغيرة، والسعر عليكي زي ما هو. التفاصيل في <a href="disclosure.html">الإفصاح عن العمولة</a>.</p>
+<p>من روابط Amazon. لو اشتريتي من لينك عندي، ممكن آخد عمولة صغيرة، والسعر عليكي زي ما هو. التفاصيل في <a href="disclosure.html">الإفصاح عن العمولة</a>.</p>
 </main>"""
     page("about.html", f"عن ماما رينا | {BRAND}", "مين ماما رينا، وليه حاجات ماما رينا موجودة.", about)
