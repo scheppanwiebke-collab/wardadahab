@@ -201,7 +201,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <div class="circle">{slot("05a")}{slot("05b")}</div>
 <div><small>مين ورا حاجات ماما رينا</small><h2>ماما بتكبّر البيبي بتاعها على البحر الأحمر</h2>
 <p>أنا رينا، ماما عايشة في دهب على البحر الأحمر. هنا بشاركك الحاجات اللي بجد سهّلت حياتي مع البيبي، بكل صراحة وبكل حب.</p>
-<p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">Egypt is home now, and I learn from Egyptian mamas every day 🤍</span></p>
+<p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">This is home now, and I learn from the mamas around me every day 🤍</span></p>
 <p style="margin-top:16px"><a class="pill" href="about.html">اقري أكتر</a></p></div>
 </section>
 <section class="news" style="{bg('06')};background-position:center 60%"><div class="box"><h2>ما يفوتكيش أي عرض!</h2><p>العروض كل يوم على قناة WhatsApp وعلى Instagram.</p>
@@ -209,7 +209,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <a class="pill" href="{WA}" rel="noopener" target="_blank" style="background:#fff;color:var(--plum)!important">ادخلي قناة WhatsApp</a></div>
 </section>"""
     page("index.html", f"{BRAND} | عروض الماما والبيبي من Amazon",
-         f"{BRAND}: عروض وقوايم للحمل والبيبي والطفل الصغير على Amazon، بالعامية المصرية.", home)
+         f"{BRAND}: عروض وقوايم للحمل والبيبي والطفل الصغير على Amazon.", home)
 
     # ------------------------------------------------------------ deals
     CATS = [("pregnancy", "الحمل"), ("baby", "البيبي"), ("toddler", "الطفل الصغير"), ("kids", "أطفال +3"),
@@ -407,7 +407,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     old = "".join(f'<li><a href="{f}">{t}</a></li>' for f, t in OLD_GUIDES)
     guides = phero("حاجات لازم للماما", "حاجات لازم كل ماما تعرفها", n="01") + f"""<main class="wrap">
 <div class="glist">{gcards}</div>
-<section class="from"><h2>أدلة تانية للبيت والسفر</h2><ul>{old}</ul></section></main>"""
+</main>"""
     page("guides.html", f"حاجات لازم للماما | {BRAND}", "قوايم للأم والبيبي: شنطة الولادة، العناية، أول أكل، الحضانة، السفر، الحمام.", guides)
 
     # ------------------------------------------------------------ whatsapp
@@ -423,11 +423,11 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 <h2>أهلًا، أنا رينا</h2>
 <p>أنا ماما، وبكبّر ابني الصغير في دهب على البحر الأحمر. اتربيت في ألمانيا، وجبت معايا من هناك حاجة مهمة: الصراحة. أي حاجة برشّحها لك، جرّبتها بنفسي أو دوّرت عليها كويس، ورأيي فيها بقوله زي ما هو.</p>
 <p>ليه دهب؟ عشان بحب الدفا والشمس، وبحب الناس هنا وطيبتهم، وبحب الثقافة والحياة الهادية جنب البحر. هنا حسّيت إني في بيتي.</p>
-<p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">Egypt is home now, and I learn from Egyptian mamas every day 🤍</span></p>
-<p>وعشان أغلب حاجات البيبي هنا بنطلبها أونلاين، بقيت بدوّر وأقارن كتير. فقلت ليه ما أشاركش ده معاكي؟ عشان كده عملت حاجات ماما رينا: مكان صغير مليان حاجات بحبها، لكل ماما في مصر والخليج.</p>
+<p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">This is home now, and I learn from the mamas around me every day 🤍</span></p>
+<p>وعشان أغلب حاجات البيبي هنا بنطلبها أونلاين، بقيت بدوّر وأقارن كتير. فقلت ليه ما أشاركش ده معاكي؟ عشان كده عملت حاجات ماما رينا: مكان صغير مليان حاجات بحبها، لكل ماما في المنطقة.</p>
 {slot("08", "16/9")}
 <h2>مهمتي وقيمي</h2>
-<h3>مهمتي</h3><p>إن كل ماما في مصر والخليج تلاقي الحاجة الصح من أول مرة، من غير ما تضيّع وقت وفلوس.</p>
+<h3>مهمتي</h3><p>إن كل ماما في المنطقة تلاقي الحاجة الصح من أول مرة، من غير ما تضيّع وقت وفلوس.</p>
 <h3>قيمي</h3><ul><li>بقول بوضوح لو جرّبت حاجة بنفسي ولا لأ</li><li>من غير Mom-shaming، كل ماما بتعمل اللي يناسب بيتها</li><li>مفيش أسعار مضروبة: السعر الحقيقي دايمًا على Amazon.eg</li></ul>
 <h2>الموقع بيكسب إزاي</h2>
 <p>من روابط Amazon.eg. لو اشتريتي من لينك عندي، ممكن آخد عمولة صغيرة، والسعر عليكي زي ما هو. التفاصيل في <a href="disclosure.html">الإفصاح عن العمولة</a>.</p>
