@@ -253,7 +253,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 @media(min-width:700px){.prow{grid-template-columns:140px minmax(0,1fr)}.prow .pimg{width:140px;height:140px}}
 </style>"""
     PIMG = {}  # ASIN -> image URL from SiteStripe / Product Advertising API, once available
-    OWN = {"B09F9XTW8V"}  # things we own in Dahab; everything else came from Rena's own Amazon wishlist
+    OWN = {"B09F9XTW8V", "B0BX9VZZZY", "B01CKKOIZU", "B094DSPJQB"}  # things we own in Dahab; everything else came from Rena's own Amazon wishlist
     def prow(asin, name, why, icon):
         href = amz(f"https://www.amazon.eg/dp/{asin}")
         img = f'<img src="{PIMG[asin]}" alt="{name}" loading="lazy">' if asin in PIMG else f'<span aria-hidden="true">{icon}</span>'
@@ -261,13 +261,18 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
                 f'<div><h3>{name}</h3><p>{why}</p>' +
                 (f'<p class="hc" dir="ltr">Rena&#39;s honest check ✅</p><p class="hcs">عندنا في البيت</p>' if asin in OWN else '') + f'<a class="pill" href="{href}" {ext}>شوفيه على Amazon ←</a></div></article>')
     ALL = {a: (n, w, ic) for _, _, ic, _, items in TOPICS for a, n, w in items}
+    ALL.update({  # things we really have at home (Wiebke 07.12.)
+        "B0BX9VZZZY": ("بيبي مونيتور بكاميرا من HelloBaby", "بشوفه وهو نايم من أي أوضة في البيت", "📹"),
+        "B01CKKOIZU": ("فرشة سنان للبيبي Jordan Step 1", "ناعمة ومقبضها سهل، أول فرشة سنان ليه", "🪥"),
+        "B094DSPJQB": ("لعبة Curiosity Clutch من Baby Einstein", "سهل يمسكها ويعضّ فيها", "🧸"),
+    })
     # Rena's 15 start products (cart review 07.12.), toys first
-    START = ["B09DG9YK7G", "B07SVMZBSD", "B092PY8R46", "B0B2LTDFP8", "B09K6NTX9L", "B07XC6YCC5",
-             "B0B21ZM7LJ", "B0BYNDL3SW", "B08YNLMZXZ", "B09TXBRWY2", "B0041RRX6M", "B09F9XTW8V",
+    START = ["B09F9XTW8V", "B0BX9VZZZY", "B01CKKOIZU", "B094DSPJQB", "B09DG9YK7G", "B07SVMZBSD", "B092PY8R46", "B0B2LTDFP8", "B09K6NTX9L", "B07XC6YCC5",
+             "B0B21ZM7LJ", "B0BYNDL3SW", "B08YNLMZXZ", "B09TXBRWY2", "B0041RRX6M",
              "B0DBQ82S37", "B0DHSF6J6Y", "B0DHSF7DP6"]
     PICON = {"B09DG9YK7G": "🎵", "B07SVMZBSD": "🧩", "B092PY8R46": "🦀", "B0B2LTDFP8": "⚽", "B09K6NTX9L": "🃏",
              "B07XC6YCC5": "💧", "B0B21ZM7LJ": "🧦", "B0BYNDL3SW": "🦷", "B08YNLMZXZ": "🖍️", "B09TXBRWY2": "🌀",
-             "B0041RRX6M": "🦆", "B09F9XTW8V": "🛁", "B0DBQ82S37": "🍽️", "B0DHSF6J6Y": "👕", "B0DHSF7DP6": "🦖"}
+             "B0041RRX6M": "🦆", "B09F9XTW8V": "🛁", "B0BX9VZZZY": "📹", "B01CKKOIZU": "🪥", "B094DSPJQB": "🧸", "B0DBQ82S37": "🍽️", "B0DHSF6J6Y": "👕", "B0DHSF7DP6": "🦖"}
     plist = '<div class="plist">' + "".join(prow(a, n, w, PICON.get(a, ic)) for a in START for n, w, ic in [ALL[a]]) + '</div>'
 
     # ------------------------------------------------------------ home
