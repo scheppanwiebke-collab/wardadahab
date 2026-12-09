@@ -6,7 +6,7 @@ from urllib.parse import quote
 IG = "https://www.instagram.com/hagatmamarena"
 PIN = "https://www.pinterest.com/hagatmamarena"
 WA = "https://whatsapp.com/channel/0029Vb8s5zn3LdQQKSrxIc1N"
-FB = "https://www.facebook.com/profile.php?id=61597304936028"
+FB = "https://www.facebook.com/profile.php?id=61597151140915"
 BASE = "https://hagatmamarena.circway.com/"
 
 SLOTS = {
