@@ -6,6 +6,7 @@ from urllib.parse import quote
 IG = "https://www.instagram.com/hagatmamarena"
 PIN = "https://www.pinterest.com/hagatmamarena"
 WA = "https://whatsapp.com/channel/0029Vb8s5zn3LdQQKSrxIc1N"
+FB = "https://www.facebook.com/profile.php?id=61597003837066"
 BASE = "https://hagatmamarena.circway.com/"
 
 SLOTS = {
@@ -156,7 +157,7 @@ document.querySelectorAll('.lgrid a').forEach(function(a){a.hidden=v!=='all'&&a.
 
 def header_html(cur):
     items = [("index.html", "الرئيسية"), ("deals.html", "عروض Amazon"),
-             ("whatsapp.html", "قناة WhatsApp"), (IG, "Instagram"), (PIN, "Pinterest")]
+             ("whatsapp.html", "قناة WhatsApp"), (IG, "Instagram"), (FB, "Facebook"), (PIN, "Pinterest")]
     def a(h, t):
         ext = ' rel="noopener" target="_blank"' if h.startswith("http") else ""
         cur_attr = ' aria-current="page"' if h == cur else ""
@@ -173,7 +174,8 @@ def header_html(cur):
 def footer_html():
     return ('<footer class="foot2"><div class="wrap">'
             '<a href="about.html">عن ماما رينا</a><a href="disclosure.html">الإفصاح عن العمولة</a><a href="privacy.html">سياسة الخصوصية</a><a href="contact.html">كلّميني</a>'
-            f'<a href="{IG}" rel="noopener" target="_blank" dir="ltr">Instagram @hagatmamarena</a></div>'
+            f'<a href="{IG}" rel="noopener" target="_blank" dir="ltr">Instagram @hagatmamarena</a>'
+            f'<a href="{FB}" rel="noopener" target="_blank" dir="ltr">Facebook</a><a href="{WA}" rel="noopener" target="_blank" dir="ltr">WhatsApp</a></div>'
             '<p class="aff">بصفتي شريكة في Amazon Associates، بكسب من عمليات الشراء المؤهلة.</p>'
             '<p class="aff" style="padding-top:0">© 2026 حاجات ماما رينا · Hagat Mama Rena · دهب، جنوب سينا</p></footer>')
 
