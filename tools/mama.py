@@ -45,8 +45,8 @@ def bg(n):
 
 MAMA_CSS = """
 /* Layout after mamasachen.de: pink bands, white rounded cards, plum pill buttons, photo heroes with a rounded pink panel */
-:root{--pink:#BCC8A8;--plum:#4F6B45;--blush:#EFE8D8;--plum-ink:#2C3D27;--gold:#C9A44C}
-body{font-family:"DM Sans","Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.75;background:#fff;color:#1F2420}
+:root{--pink:#E2EFEE;--plum:#1F6F78;--blush:#FBF6EE;--plum-ink:#143E44;--gold:#F2A38B}
+body{font-family:"DM Sans","Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.75;background:#FBF6EE;color:#1F2A2C}
 h1,h2,h3,h4{font-family:"Lexend","Readex Pro",Tahoma,sans-serif;font-weight:500}
 a{color:var(--plum)}
 .top{background:var(--pink);color:var(--plum-ink);position:sticky;top:0;z-index:5}
@@ -59,17 +59,17 @@ a{color:var(--plum)}
 .menu{position:relative}
 .menu summary{list-style:none;cursor:pointer;border:1.5px solid var(--plum-ink);border-radius:6px;width:40px;height:36px;display:grid;place-items:center;color:var(--plum-ink);font-size:1.2rem}
 .menu summary::-webkit-details-marker{display:none}
-.menu nav{position:absolute;inset-inline-end:0;top:46px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(44,61,39,.18);padding:10px;display:flex;flex-direction:column;min-width:230px}
+.menu nav{position:absolute;inset-inline-end:0;top:46px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(20,62,68,.18);padding:10px;display:flex;flex-direction:column;min-width:230px}
 .menu nav a{color:var(--plum-ink);text-decoration:none;padding:9px 12px;border-radius:8px}
 .menu nav a:hover,.menu nav a[aria-current="page"]{background:var(--blush)}
 .deskNav{display:none;gap:18px;white-space:nowrap;font-size:.9rem}
 .deskNav a{color:var(--plum-ink);text-decoration:none;font-weight:500}
 @media (min-width:1180px){.deskNav{display:flex}.menu{display:none}}
 .top .logo{flex:0 0 auto}
-.hhero{display:grid;background:var(--plum)}.hhero img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 35%;display:block}.hhero .panel{color:#fff;padding:28px 18px 34px;display:flex;flex-direction:column;justify-content:center}.hhero h1{color:#fff;font-size:clamp(1.9rem,5.5vw,3rem);margin:8px 0 12px;max-width:16ch}.hhero p{max-width:34em;margin:0 0 18px}.hhero .pill{align-self:flex-start;background:var(--gold)!important;color:#2C2205!important}@media(min-width:900px){.hhero{grid-template-columns:1fr 1fr;min-height:560px}.hhero img{height:100%;aspect-ratio:auto}.hhero .panel{padding:48px 56px}}
+.hhero{display:grid;background:var(--plum)}.hhero img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 35%;display:block}.hhero .panel{color:#fff;padding:28px 18px 34px;display:flex;flex-direction:column;justify-content:center}.hhero h1{color:#fff;font-size:clamp(1.9rem,5.5vw,3rem);margin:8px 0 12px;max-width:16ch}.hhero p{max-width:34em;margin:0 0 18px}.hhero .pill{align-self:flex-start;background:var(--gold)!important;color:#4A1F12!important}@media(min-width:900px){.hhero{grid-template-columns:1fr 1fr;min-height:560px}.hhero img{height:100%;aspect-ratio:auto}.hhero .panel{padding:48px 56px}}
 .phero{position:relative;min-height:440px;background:#d8d3c4 center/cover no-repeat;display:flex;align-items:flex-end}
 .phero>.slot{position:absolute;inset:0;align-items:flex-start;padding-top:40px;border-radius:0;border:0;aspect-ratio:auto!important;height:100%}
-.phero .panel{position:relative;width:100%;background:rgba(79,107,69,.88);border-start-start-radius:0;border-start-end-radius:40px;color:#fff;padding:26px max(18px,calc((100% - 1040px)/2)) 30px}
+.phero .panel{position:relative;width:100%;background:rgba(31,111,120,.88);border-start-start-radius:0;border-start-end-radius:40px;color:#fff;padding:26px max(18px,calc((100% - 1040px)/2)) 30px}
 .phero .panel small{font-size:.9rem}
 .phero h1{font-size:clamp(1.8rem,5.5vw,2.8rem);color:#fff;margin:8px 0 10px;max-width:22ch}
 .phero p{max-width:40em}
@@ -92,10 +92,10 @@ a{color:var(--plum)}
 .who small{font-size:.9rem}
 .who h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:8px 0 12px}
 @media (min-width:860px){.who{grid-template-columns:1fr 1.2fr;align-items:center}.band .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center}}
-.news2{background:var(--blush);padding:48px 0}.news2 .wrap{display:grid;gap:24px;align-items:center;max-width:860px}.news2 img{width:min(260px,70%);aspect-ratio:1;object-fit:cover;border-radius:50%;margin-inline:auto;border:6px solid #fff}.news2 h2{font-size:1.7rem;margin:0 0 10px}.news2 p{margin:0 0 8px}.news2 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.news2 .pill.ghost{background:#fff!important;color:var(--plum)!important;border:1.5px solid var(--plum)}@media(min-width:760px){.news2 .wrap{grid-template-columns:260px 1fr}}
+.news2{background:var(--pink);padding:48px 0}.news2 .wrap{display:grid;gap:24px;align-items:center;max-width:860px}.news2 img{width:min(260px,70%);aspect-ratio:1;object-fit:cover;border-radius:50%;margin-inline:auto;border:6px solid #fff}.news2 h2{font-size:1.7rem;margin:0 0 10px}.news2 p{margin:0 0 8px}.news2 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.news2 .pill.ghost{background:#fff!important;color:var(--plum)!important;border:1.5px solid var(--plum)}@media(min-width:760px){.news2 .wrap{grid-template-columns:260px 1fr}}
 .news{position:relative;background:#cbc5b2 center/cover;padding:80px 18px 50px}
 .news>.slot{position:absolute;inset:0;align-items:flex-start;padding-top:30px;border-radius:0;border:0;aspect-ratio:auto!important;height:100%}
-.news .over{position:absolute;inset:auto 0 0 0;top:90px;background:rgba(79,107,69,.82);border-start-end-radius:40px}
+.news .over{position:absolute;inset:auto 0 0 0;top:90px;background:rgba(31,111,120,.82);border-start-end-radius:40px}
 .news .box{position:relative;max-width:380px;margin-inline:auto;background:rgba(246,241,230,.96);padding:22px;display:flex;flex-direction:column;gap:12px}
 .news .box h2{font-size:1.6rem}
 .news .box .pill{text-align:center}
@@ -104,9 +104,9 @@ a{color:var(--plum)}
 .foot2 a{color:var(--plum);text-decoration:none}
 .foot2 .aff{background:#fff;color:#1F2420;padding:16px;font-size:.92rem}
 .ph{display:block;width:100%;object-fit:cover}
-.slot{background:repeating-linear-gradient(135deg,#F6F1E6 0 14px,#F1D0EA 14px 28px);color:var(--plum);display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--plum);border-radius:18px;padding:10px;font-weight:600;font-size:.9rem}
+.slot{background:repeating-linear-gradient(135deg,#FBF6EE 0 14px,#F1D0EA 14px 28px);color:var(--plum);display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--plum);border-radius:18px;padding:10px;font-weight:600;font-size:.9rem}
 .page{background:#FBF8F1}
-.phero .pill,.news .pill[href*=instagram]{background:var(--gold)!important;color:#2C2205!important}
+.phero .pill,.news .pill[href*=instagram]{background:var(--gold)!important;color:#4A1F12!important}
 .band .tile h3,.band h2{color:var(--plum-ink)}
 .sheet{background:#fff;border-radius:0 0 22px 22px;padding:28px 0 40px}
 .sheet h1{font-family:"Lexend","Readex Pro",serif;color:var(--plum-ink);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.25}
@@ -117,24 +117,24 @@ a{color:var(--plum)}
 .subchips{display:flex;flex-wrap:wrap;gap:10px;border-top:1.5px dashed var(--blush);margin-top:14px;padding-top:14px}
 .subchips[hidden]{display:none}
 .subchips a{border:1.5px solid var(--blush);border-radius:999px;padding:6px 16px;text-decoration:none;color:#1F2420;font-size:.92rem}
-.lists{background:#F6F1E6;border-radius:20px;padding:20px;margin-top:26px}
+.lists{background:#FBF6EE;border-radius:20px;padding:20px;margin-top:26px}
 .lists h2{font-family:"Lexend","Readex Pro",serif;color:var(--plum-ink);font-size:1.35rem}
-.lists p{font-size:.9rem;color:#5A5F55}
+.lists p{font-size:.9rem;color:#4E5B5D}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
 .lgrid a{background:var(--blush);border-radius:14px;padding:14px;text-decoration:none;color:var(--plum-ink);display:flex;flex-direction:column;gap:14px;font-weight:600}
 .lgrid a small{font-weight:400;font-size:.78rem}
 .lgrid a[hidden]{display:none}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px}
-.coupon{background:#fff;box-shadow:0 2px 14px rgba(44,61,39,.1);display:flex;flex-direction:column;gap:10px;padding:0 0 18px;overflow:hidden}
+.coupon{background:#fff;box-shadow:0 2px 14px rgba(20,62,68,.1);display:flex;flex-direction:column;gap:10px;padding:0 0 18px;overflow:hidden}
 .coupon .art{position:relative;aspect-ratio:16/10;background:var(--blush);display:grid;place-items:center;color:var(--plum);font-family:"Lexend","Readex Pro",sans-serif;font-size:1.4rem;font-weight:600}
-.coupon .badge{position:absolute;top:14px;inset-inline-start:14px;background:#C9A44C;color:#2C2205;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:4px}
+.coupon .badge{position:absolute;top:14px;inset-inline-start:14px;background:#C9A44C;color:#4A1F12;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:4px}
 .coupon h3,.coupon p,.coupon details,.coupon .code,.coupon .pill{margin-inline:18px}
 .coupon h3{font-size:1.1rem}
 .coupon p{font-size:.92rem;color:#3a3a3a}
 .coupon .code{border:2px dashed #E9C46A;background:#FFF3C4;text-align:center;font-weight:700;letter-spacing:.06em;padding:4px}
 .coupon .pill{text-align:center;text-transform:uppercase;font-size:.82rem}
 .glist{display:flex;flex-direction:column;gap:22px;margin-top:22px}
-.gcard{background:#fff;box-shadow:0 2px 14px rgba(44,61,39,.1);padding:20px;display:flex;flex-direction:column;gap:12px}
+.gcard{background:#fff;box-shadow:0 2px 14px rgba(20,62,68,.1);padding:20px;display:flex;flex-direction:column;gap:12px}
 .gcard h3{font-size:1.15rem}
 .gcard p{font-size:.92rem}
 .gcard .pill{align-self:flex-start}
@@ -244,12 +244,12 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     PCSS = """<style>
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
 .tgrid a{background:#fff;border:1.5px solid var(--blush);border-radius:16px;padding:16px;text-decoration:none;color:var(--plum-ink);display:flex;flex-direction:column;gap:6px;font-weight:600}
-.tgrid a b{font-size:1.8rem;line-height:1}.tgrid a small{font-weight:400;color:#5A5F55}
+.tgrid a b{font-size:1.8rem;line-height:1}.tgrid a small{font-weight:400;color:#4E5B5D}
 .plist{display:grid;gap:0 18px}@media(min-width:900px){.plist{grid-template-columns:1fr 1fr}}
-.prow{direction:ltr;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 2px 14px rgba(44,61,39,.08)}
+.prow{direction:ltr;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 2px 14px rgba(20,62,68,.08)}
 .prow>div{direction:rtl}.prow .pimg{width:96px;height:96px;border-radius:12px;background:var(--blush);display:grid;place-items:center;font-size:2.6rem;overflow:hidden}
 .prow .pimg img{width:100%;height:100%;object-fit:contain;background:#fff}
-.prow h3{font-size:1.05rem;margin:0 0 4px}.prow .hc{display:inline-block;background:#F6F1E6;border:1px solid var(--gold);color:var(--plum-ink);border-radius:999px;padding:3px 12px;font-size:.8rem;margin:0 0 10px;white-space:nowrap}.prow p.hcs{font-size:.8rem;margin:-4px 0 10px}.prow p{margin:0 0 10px;font-size:.92rem;color:#5A5F55}
+.prow h3{font-size:1.05rem;margin:0 0 4px}.prow .hc{display:inline-block;background:#FBF6EE;border:1px solid var(--gold);color:var(--plum-ink);border-radius:999px;padding:3px 12px;font-size:.8rem;margin:0 0 10px;white-space:nowrap}.prow p.hcs{font-size:.8rem;margin:-4px 0 10px}.prow p{margin:0 0 10px;font-size:.92rem;color:#4E5B5D}
 @media(min-width:700px){.prow{grid-template-columns:140px minmax(0,1fr)}.prow .pimg{width:140px;height:140px}}
 </style>"""
     PIMG = {}  # ASIN -> image URL from SiteStripe / Product Advertising API, once available
@@ -284,14 +284,14 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 
     # ------------------------------------------------------------ home
     home = hhero("حاجات ماما رينا", "أنا وابني، والحاجات اللي بنحبها",
-                 "أنا رينا، ماما على البحر الأحمر. هنا بوريكي الحاجات اللي بنستعملها كل يوم، واللي بلاقيها حلوة للبيبي.",
+                 "أنا رينا، ماما على البحر الأحمر. هنا هقولك إيه اللي في العروض دلوقتي، وإيه اللي يستاهل فعلًا.. وإيه اللي ميستاهلش.",
                  '<a class="pill" href="#produkte">شوفي المنتجات ←</a>') + f"""
-{PCSS}<section class="wrap" id="produkte" style="padding-top:34px"><h2>اللي بنستعمله ونحبه من Amazon</h2>
+{PCSS}<section class="wrap" id="produkte" style="padding-top:34px"><h2>اللي جربناه في البيت</h2>
 {plist}</section>
 <section class="who wrap">
 <div class="circle">{slot("05a")}{slot("05b")}</div>
 <div><small>مين ورا حاجات ماما رينا</small><h2>ماما بتكبّر البيبي بتاعها على البحر الأحمر</h2>
-<p>أنا رينا، ماما عايشة في دهب على البحر الأحمر. هنا بشاركك الحاجات اللي بجد سهّلت حياتي مع البيبي، بكل صراحة وبكل حب.</p>
+<p>أنا رينا، ماما عايشة في دهب على البحر الأحمر. هنا بشاركك الحاجات اللي سهّلت يومي مع البيبي، زي ما بقول لأختي.</p>
 <p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">This is home now, and I learn from the mamas around me every day 🤍</span></p>
 <p style="margin-top:16px"><a class="pill" href="about.html">اقري أكتر</a></p></div>
 </section>
@@ -439,7 +439,7 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
 
     # ------------------------------------------------------------ whatsapp
     wa = phero("قناة WhatsApp", "العروض على WhatsApp أول بأول", n="01") + f"""<main class="wrap narrow">
-<p style="margin-top:24px">في القناة بتوصلك أحسن العروض للأم والبيبي أول ما تنزل، من غير جروبات ومن غير ما حد يشوف رقمك.</p>
+<p style="margin-top:24px">في القناة بقولك إيه اللي في العروض دلوقتي للماما والبيبي، أول ما ينزل، من غير جروبات ومن غير ما حد يشوف رقمك.</p>
 <ul><li>عروض مختارة، مش كل حاجة</li><li>قوايم جديدة للماما والبيبي</li><li>تنبيه قبل مواسم التخفيضات: الجمعة البيضا ورمضان والعيد</li></ul>
 <p style="margin-top:16px"><a class="pill" href="{WA}" rel="noopener" target="_blank">ادخلي قناة WhatsApp</a></p></main>"""
     page("whatsapp.html", f"قناة WhatsApp | {BRAND}", "قناة WhatsApp حاجات ماما رينا: العروض أول بأول.", wa)
@@ -448,13 +448,13 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     about = phero("عني", "اعرفي مين ورا حاجات ماما رينا", n="07") + f"""<main class="wrap narrow article">
 <small style="margin-top:24px">أنا مين، وليه الصفحة دي موجودة</small>
 <h2>أهلًا، أنا رينا</h2>
-<p>أنا ماما، وبكبّر ابني الصغير في دهب على البحر الأحمر. اتربيت في ألمانيا، وجبت معايا من هناك حاجة مهمة: الصراحة. أي حاجة برشّحها لك، جرّبتها بنفسي أو دوّرت عليها كويس، ورأيي فيها بقوله زي ما هو.</p>
+<p>أنا ماما، وبكبّر ابني الصغير في دهب على البحر الأحمر. اتربيت في ألمانيا، وهنا في دهب لقيت بيتي. أي حاجة بحكيلك عنها، جربناها في البيت أو دوّرت عليها كويس، وبقولك اللي عجبني واللي ماعجبنيش.</p>
 <p>ليه دهب؟ عشان بحب الدفا والشمس، وبحب الناس هنا وطيبتهم، وبحب الثقافة والحياة الهادية جنب البحر. هنا حسّيت إني في بيتي.</p>
 <p>أنا مش جاية أعلّم حد، أنا جاية أتعلّم معاكم.<br><span dir="ltr" lang="en">This is home now, and I learn from the mamas around me every day 🤍</span></p>
 <p>وعشان أغلب حاجات البيبي هنا بنطلبها أونلاين، بقيت بدوّر وأقارن كتير. فقلت ليه ما أشاركش ده معاكي؟ عشان كده عملت حاجات ماما رينا: مكان صغير مليان حاجات بحبها، لكل ماما في المنطقة.</p>
 {slot("08", "16/9")}
 <h2>مهمتي وقيمي</h2>
-<h3>مهمتي</h3><p>إن كل ماما في المنطقة تلاقي الحاجة الصح من أول مرة، من غير ما تضيّع وقت وفلوس.</p>
+<h3>مهمتي</h3><p>إن كل ماما تعرف إيه اللي يستاهل فلوسها.. وإيه اللي ميستاهلش.</p>
 <h3>قيمي</h3><ul><li>بقول بوضوح لو جرّبت حاجة بنفسي ولا لأ</li><li>من غير ما نحكم على حد، كل ماما بتعمل اللي يناسب بيتها</li><li>مفيش أسعار مضروبة: السعر الحقيقي دايمًا على Amazon</li></ul>
 <h2>الموقع بيكسب إزاي</h2>
 <p>من روابط Amazon. لو اشتريتي من لينك عندي، ممكن آخد عمولة صغيرة، والسعر عليكي زي ما هو. التفاصيل في <a href="disclosure.html">الإفصاح عن العمولة</a>.</p>
