@@ -148,13 +148,19 @@ AD_JS = ("<script>(function(){var T=" + json.dumps(AD_TAGS) + ";var p=new URLSea
          "a.setAttribute('href',x[0]+(x[0].indexOf('?')>-1?'&':'?')+q+(x[1]?'#'+x[1]:''));}});})();</script>")
 
 
+def og_img(fname):  # share image for link posts (Facebook card = Rena's own photo)
+    if fname not in mama.OGIMG:
+        return ""
+    u = BASE + mama.OGIMG[fname]
+    return (f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{u}">\n')
 def page(fname, title, desc, body):
     head = (f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             f'<meta name="description" content="{html.escape(desc)}">\n'
             f'<meta name="p:domain_verify" content="a66c9a9bd515650bdc7a27c9345fa2a5">\n'
             f'<link rel="icon" href="{ICON}">\n<link rel="canonical" href="{BASE}{"" if fname=="index.html" else fname}">\n'
             f'<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">\n'
-            f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{FONTS}\n<style>{CSS}{TOOL_CSS}{mama.MAMA_CSS}</style>\n')
+            f'<meta property="og:type" content="website">\n<meta property="og:locale" content="ar_EG">\n<meta property="og:url" content="{BASE}{"" if fname=="index.html" else fname}">\n{og_img(fname)}{FONTS}\n<style>{CSS}{TOOL_CSS}{mama.MAMA_CSS}</style>\n')
     inner = f'<div dir="rtl" lang="ar">{mama.header_html(fname)}{body}{mama.footer_html()}</div>{TOOL_JS}{AD_JS}'
     full = ('<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'

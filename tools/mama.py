@@ -191,6 +191,8 @@ def phero(kicker, title, text="", cta="", n="01"):
             f'<small>{kicker}</small><h1>{title}</h1>{f"<p>{text}</p>" if text else ""}{cta}</div></section>')
 
 
+# Share images for single product pages (Facebook link posts, Wiebke 11.12.)
+OGIMG = {"xylophon.html": "img/og-xylophon.jpg"}
 def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
     def s(q):
         return amz("https://www.amazon.eg/s?k=" + quote(q))
@@ -326,6 +328,22 @@ t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,60
                  f'<div class="ktrack" id="ktrack">' + "".join(kslide(i, *k) for i, k in enumerate(KARUSSELL)) + '</div>'
                  '<div class="knav"><button type="button" id="kprev" aria-label="اللي قبلها">→</button><div class="kdots" id="kdots"></div>'
                  '<button type="button" id="knext" aria-label="اللي بعدها">←</button></div></section>' + KJS)
+
+    # ------------------------------------------------------------ single product pages (link posts on Facebook, 11.12.)
+    PPAGES = [("xylophon.html", "B09DG9YK7G", "img/p-xylophon.jpg", "الإكسيليفون اللي عمل عليه تيتو أول مزيكا 🎶",
+               "اجروا يا بنات!! الإكسيليفون الخشب الملوّن اللي تيتو بيلعب عليه كل يوم",
+               ["ألوانه بتشد عينه", "خشب، وسهل يخبط عليه بإيده الصغيرة", "أول مزيكا ليه.. ودوشة حلوة في البيت 🎶"])]
+    for fn, asin, photo, title, lead, points in PPAGES:
+        href = amz(f"https://www.amazon.eg/dp/{asin}")
+        body = (f'<div class="page"><div class="sheet"><div class="wrap narrow" style="text-align:center">'
+                f'<p class="hc" style="display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:2px 12px;font-size:.8rem">إعلان</p>'
+                f'<h1>{title}</h1><p>{lead}</p>'
+                f'<a href="{href}" {ext}><img src="{photo}" alt="تيتو والإكسيليفون" style="width:min(100%,420px);border-radius:20px;display:block;margin:18px auto"></a>'
+                f'<p><a class="pill" href="{href}" {ext} style="font-size:1.15rem;padding:14px 30px;background:var(--gold)!important;color:#4A1F12!important">شوفيه على Amazon ←</a></p>'
+                '<ul style="text-align:start;max-width:28em;margin:22px auto">' + "".join(f"<li>{x}</li>" for x in points) + '</ul>'
+                f'<p style="font-size:.85rem;color:#4E5B5D">الأسعار والعروض بتتغير، شوفي السعر على Amazon وقت الشراء.</p>'
+                f'<p><a href="index.html#karussell">← كل لعب تيتو</a></p></div></div></div>')
+        page(fn, f"{title} | {BRAND}", lead, body)
 
     # ------------------------------------------------------------ home
     home = hhero("حاجات ماما رينا", "أنا وابني، وكل اللي جربناه",
