@@ -284,10 +284,54 @@ def build(page, amz, BRAND, DISCLOSURE_SHORT, UPDATED, OLD_GUIDES):
                 f'<div><h3>{name}</h3><a class="pill" href="{href}" {ext}>شوفيه على Amazon ←</a></div></article>')
     plist = '<div class="plist">' + "".join(kachel(*k) for k in KACHELN) + '</div>'
 
+    # Carousel 11.12. (Wiebke): Rena's own photos of Tito with the toys, each slide clickable, small sticker on the product, no prices, no bee socks
+    # (asin, photo, sticker label, story line, dot x%, dot y%)
+    KARUSSELL = [
+        ("B0BCFSRQK9", "img/kar-puzzle.jpg", "بازل الأشكال الخشب", "القطع كبيرة وسهلة يمسكها بإيده الصغيرة.. وطبعًا لازم يجربها بسنانه الأول 😄", 60, 78),
+        ("B094D42LRN", "img/kar-ringe.jpg", "لعبة الحلقات الخشب", "لسه بيتعلم يركّب الحلقات، بس لحد دلوقتي بيحب يعضّها أكتر", 74, 79),
+        ("B09DG9YK7G", "img/kar-xylophon.jpg", "الإكسيليفون الملوّن", "أول مزيكا عملها لوحده.. ودوشة حلوة في البيت 🎶", 40, 78),
+        ("B07HJ89ZL8", "img/kar-oball.jpg", "كورة Oball", "خفيفة وكلها فتحات، فبيعرف يمسكها من أي حتة", 54, 43),
+        ("B09X9DPDBQ", "img/kar-armband.jpg", "خرز الأساور بالحروف", "ودي ليّا أنا: أسورة باسمه عملتها بنفسي من الخرز ده 🤍", 26, 31),
+    ]
+    KCSS = """<style>
+.kar{padding:34px 0 6px}.kar h2{margin:0 0 6px}.kar .lead{margin:0 0 14px;color:#4E5B5D;max-width:40em}
+.ktrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}.ktrack::-webkit-scrollbar{display:none}
+.kslide{flex:0 0 min(78%,340px);scroll-snap-align:center;margin:0}
+.kslide a{display:block;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(20,62,68,.14);text-decoration:none}
+.kslide img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.kdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:3px solid var(--gold);box-shadow:0 0 0 0 rgba(242,163,139,.8);animation:kp 1.8s infinite}
+@keyframes kp{70%{box-shadow:0 0 0 14px rgba(242,163,139,0)}100%{box-shadow:0 0 0 0 rgba(242,163,139,0)}}
+.ktag{position:absolute;inset-inline:12px;bottom:12px;background:#fff;color:var(--plum-ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.ktag i{font-style:normal;background:var(--plum);color:#fff;border-radius:999px;padding:3px 10px;font-size:.78rem;white-space:nowrap}
+.kslide figcaption{font-size:.92rem;color:#4E5B5D;margin:10px 4px 0}
+.knav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.knav button{border:1.5px solid var(--plum);background:#fff;color:var(--plum);border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.kdots{display:flex;gap:6px}.kdots span{width:8px;height:8px;border-radius:50%;background:#C9D9DA}.kdots span.on{background:var(--plum)}
+@media(prefers-reduced-motion:reduce){.kdot{animation:none}.ktrack{scroll-behavior:auto}}
+</style>"""
+    def kslide(i, asin, photo, label, line, x, y):
+        href = amz(f"https://www.amazon.eg/dp/{asin}")
+        return (f'<figure class="kslide"><a href="{href}" {ext} aria-label="{label}"><img src="{photo}" alt="تيتو و{label}" loading="{"eager" if i == 0 else "lazy"}">'
+                f'<span class="kdot" style="left:{x}%;top:{y}%" aria-hidden="true"></span>'
+                f'<span class="ktag">🛍️ {label}<i>شوفيها ←</i></span></a><figcaption>{line}</figcaption></figure>')
+    KJS = """<script>(function(){var t=document.getElementById('ktrack');if(!t)return;var s=t.children,d=document.getElementById('kdots');
+for(var i=0;i<s.length;i++)d.appendChild(document.createElement('span'));
+function cur(){var r=t.getBoundingClientRect(),c=r.left+r.width/2,b=0,m=1e9;for(var i=0;i<s.length;i++){var q=s[i].getBoundingClientRect(),k=Math.abs(q.left+q.width/2-c);if(k<m){m=k;b=i}}return b}
+function upd(){var c=cur();for(var i=0;i<d.children.length;i++)d.children[i].className=i==c?'on':''}
+function go(n){var c=Math.max(0,Math.min(s.length-1,cur()+n));s[c].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+document.getElementById('knext').onclick=function(){go(1)};document.getElementById('kprev').onclick=function(){go(-1)};
+t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,60)});upd()})();</script>"""
+    karussell = (f'{KCSS}<section class="kar wrap" id="karussell"><h2>أسبوع لعب مع تيتو 🧸</h2>'
+                 f'<p class="lead">الأسبوع ده جربنا شوية لعب بسيطة في البيت، وتيتو قرر إن كل حاجة لازم تتجرب بالسنان الأول. اسحبي الصور، ولو عجبتك لعبة دوسي على الصورة وتشوفيها.</p>'
+                 f'<div class="ktrack" id="ktrack">' + "".join(kslide(i, *k) for i, k in enumerate(KARUSSELL)) + '</div>'
+                 '<div class="knav"><button type="button" id="kprev" aria-label="اللي قبلها">→</button><div class="kdots" id="kdots"></div>'
+                 '<button type="button" id="knext" aria-label="اللي بعدها">←</button></div></section>' + KJS)
+
     # ------------------------------------------------------------ home
     home = hhero("حاجات ماما رينا", "أنا وابني، وكل اللي جربناه",
                  "أهلًا يا حبيبتي، أنا رينا. هنا هقولك زي ما بقول لأختي: إيه اللي في العروض دلوقتي، وإيه اللي يستاهل فلوسك.. وإيه اللي ميستاهلش.",
-                 '<a class="pill" href="#produkte">تعالي شوفي ←</a>') + f"""
+                 '<a class="pill" href="#karussell">تعالي شوفي ←</a>') + f"""
+{karussell}
 {PCSS}<section class="wrap" id="produkte" style="padding-top:34px"><h2>اللي جربناه أنا وابني في البيت</h2>
 {plist}</section>
 <section class="who wrap">
